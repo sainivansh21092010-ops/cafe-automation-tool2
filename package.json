@@ -1,0 +1,12 @@
+{
+  "name": "cafe-automation-tool",
+  "version": "1.0.0",
+  "description": "3-page isolated Cafe Automation Tool with Manager, Kitchen (AI Voice), and Customer QR ordering",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.11"
+  }
+}

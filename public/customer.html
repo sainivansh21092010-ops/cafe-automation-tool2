@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Chilli Bistro — Customer Dine-In Menu</title>
+  <link rel="stylesheet" href="/shared/theme.css" />
+  <style>
+    /* Increased frosted blur on panels for Customer page */
+    :root {
+      --panel-blur: 12px;
+      --panel-bg: linear-gradient(145deg, rgba(16, 15, 20, 0.62) 0%, rgba(28, 22, 24, 0.50) 100%);
+      --panel-bg-strong: linear-gradient(145deg, rgba(18, 16, 22, 0.76) 0%, rgba(28, 22, 24, 0.66) 100%);
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 22px;
+      margin-bottom: 20px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-small {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid #f09236;
+      box-shadow: 0 0 12px rgba(211, 47, 47, 0.4);
+    }
+
+    /* Initial 2-Option Choice Gate */
+    #diet-gate {
+      min-height: 68vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 20px 0 40px;
+      text-align: center;
+    }
+
+    .gate-cards {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(180px, 250px));
+      gap: 18px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .gate-card {
+      padding: 34px 24px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .gate-card.veg-choice:hover {
+      transform: translateY(-6px);
+      border-color: var(--veg-green);
+      box-shadow: 0 18px 40px rgba(46, 204, 113, 0.28);
+    }
+
+    .gate-card.nonveg-choice:hover {
+      transform: translateY(-6px);
+      border-color: var(--nonveg-red);
+      box-shadow: 0 18px 40px rgba(231, 76, 60, 0.28);
+    }
+
+    .gate-card.drinks-choice:hover {
+      transform: translateY(-6px);
+      border-color: #f09236;
+      box-shadow: 0 18px 40px rgba(240, 146, 54, 0.30);
+    }
+
+    .gate-card.combos-choice:hover {
+      transform: translateY(-6px);
+      border-color: #a855f7;
+      box-shadow: 0 18px 40px rgba(168, 85, 247, 0.30);
+    }
+
+    .gate-icon-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: rgba(0, 0, 0, 0.35);
+      border: 2px solid rgba(255, 255, 255, 0.18);
+    }
+
+    /* Menu Workspace (Hidden until Veg or Non-Veg is selected) */
+    #menu-workspace {
+      display: none;
+    }
+
+    #menu-workspace.visible {
+      display: block;
+    }
+
+    .hero-panel {
+      padding: 26px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .diet-switcher-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .diet-switch-btn {
+      flex: 1;
+      min-width: 150px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background: rgba(16, 15, 20, 0.62);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.22s ease;
+    }
+
+    .diet-switch-btn.active.veg {
+      border-color: var(--veg-green);
+      background: rgba(46, 204, 113, 0.22);
+    }
+
+    .diet-switch-btn.active.nonveg {
+      border-color: var(--nonveg-red);
+      background: rgba(231, 76, 60, 0.22);
+    }
+
+    .diet-switch-btn.active.drinks {
+      border-color: #f09236;
+      background: rgba(240, 146, 54, 0.22);
+    }
+
+    .diet-switch-btn.active.combos {
+      border-color: #a855f7;
+      background: rgba(168, 85, 247, 0.24);
+    }
+
+    .category-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .cat-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(16, 15, 20, 0.60);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .cat-btn.active,
+    .cat-btn:hover {
+      background: rgba(211, 47, 47, 0.42);
+      border-color: #ff5252;
+      color: #fff;
+      box-shadow: 0 0 14px rgba(211, 47, 47, 0.3);
+    }
+
+    .cat-section-header {
+      padding: 14px 20px;
+      margin: 26px 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-left: 4px solid #ff5252;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .menu-card {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .menu-card.unavailable {
+      opacity: 0.55;
+      filter: grayscale(0.6);
+      pointer-events: none;
+    }
+
+    .menu-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .menu-name {
+      margin: 4px 0 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .menu-desc {
+      margin: 6px 0 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .price-final {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ff7675;
+    }
+
+    .price-orig {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      opacity: 0.75;
+    }
+
+    .note-input {
+      font-size: 0.82rem;
+      padding: 8px 11px;
+    }
+
+    .floating-cart-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(720px, calc(100% - 24px));
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      z-index: 60;
+      border-radius: 18px;
+      background: rgba(18, 17, 22, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(240, 146, 54, 0.55);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 7, 10, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: min(560px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 24px;
+      background: linear-gradient(145deg, rgba(22, 20, 24, 0.88), rgba(30, 26, 28, 0.82));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(240, 146, 54, 0.45);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .cart-item-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .tracker-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .step-chip {
+      padding: 10px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+    }
+
+    .step-chip.active {
+      background: rgba(211, 47, 47, 0.35);
+      border-color: #ff5252;
+      color: #ffebee;
+      box-shadow: 0 0 14px rgba(211, 47, 47, 0.4);
+    }
+
+    .step-chip.done {
+      background: rgba(46, 204, 113, 0.25);
+      border-color: rgba(46, 204, 113, 0.6);
+      color: #bbf7d0;
+    }
+
+    .portion-toggle {
+      display: inline-flex;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 4px;
+      gap: 4px;
+    }
+
+    .portion-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .portion-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    @media (max-width: 1024px) and (min-width: 641px) {
+      .gate-cards {
+        grid-template-columns: repeat(2, minmax(200px, 300px));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .gate-cards {
+        grid-template-columns: 1fr;
+      }
+      .tracker-steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .floating-cart-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .floating-cart-bar .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Top Header -->
+    <header class="top-bar floating-panel">
+      <div class="brand-group">
+        <img src="/images/chilli-bistro-logo.png" alt="Chilli Bistro" class="brand-logo-small" />
+        <div>
+          <div style="font-weight:800;font-size:1.15rem;letter-spacing:0.02em;color:#ff5252;">CHILLI BISTRO</div>
+          <div style="font-size:0.8rem;color:var(--text-muted);">Dine-In &bull; Scan &bull; Order</div>
+        </div>
+      </div>
+      <div id="table-badge" class="pill pill-accent" style="font-size:0.86rem;padding:6px 14px;">
+        Checking Table...
+      </div>
+    </header>
+
+    <!-- STEP 1: INITIAL 2-OPTION GATE (Nothing else appears until Vegetarian or Non-Vegetarian is chosen) -->
+    <section id="diet-gate">
+      <div class="floating-panel" style="padding:26px 28px;max-width:680px;width:100%;">
+        <span class="pill pill-red" style="margin-bottom:10px;">Welcome to Chilli Bistro</span>
+        <h1 class="hero-title" style="font-size:clamp(1.6rem,3.4vw,2.3rem);">Choose Your Menu Preference</h1>
+        <p class="hero-sub" style="margin-top:8px;">
+          Select Vegetarian or Non-Vegetarian to view our curated dishes.
+        </p>
+      </div>
+
+      <div class="gate-cards">
+        <div class="gate-card floating-panel veg-choice" onclick="enterMenuWithDiet('VEG')">
+          <div class="gate-icon-ring" style="border-color:var(--veg-green);">
+            <span class="diet-indicator veg" style="transform:scale(1.6);"></span>
+          </div>
+          <div style="font-size:1.35rem;font-weight:800;color:#2ecc71;">Vegetarian</div>
+          <div style="font-size:0.88rem;color:var(--text-muted);">
+            Pure Veg Main Course, Paneer, Dal, Chaats, Tandoor, Pizza, Chinese &amp; Drinks
+          </div>
+          <span class="btn btn-success" style="margin-top:6px;">Open Veg Menu &rarr;</span>
+        </div>
+
+        <div class="gate-card floating-panel nonveg-choice" onclick="enterMenuWithDiet('NON-VEG')">
+          <div class="gate-icon-ring" style="border-color:var(--nonveg-red);">
+            <span class="diet-indicator nonveg" style="transform:scale(1.6);"></span>
+          </div>
+          <div style="font-size:1.35rem;font-weight:800;color:#ff5252;">Non-Vegetarian</div>
+          <div style="font-size:0.88rem;color:var(--text-muted);">
+            Chicken, Mutton, Fish, Tandoori Platters, Biryani, Burgers &amp; Chinese Non-Veg
+          </div>
+          <span class="btn btn-primary" style="margin-top:6px;">Open Non-Veg Menu &rarr;</span>
+        </div>
+
+        <div class="gate-card floating-panel drinks-choice" onclick="enterDrinksAndDesserts()">
+          <div class="gate-icon-ring" style="border-color:#f09236;">
+            <span style="font-size:2rem;line-height:1;">🍹</span>
+          </div>
+          <div style="font-size:1.35rem;font-weight:800;color:#f09236;">Drinks &amp; Desserts</div>
+          <div style="font-size:0.88rem;color:var(--text-muted);">
+            Chai, Coffee, Cold Drinks, Shakes, Lassi, Ice Cream, Gulab Jamun &amp; more
+          </div>
+          <span class="btn" style="margin-top:6px;background:#f09236;color:#fff;border-color:#f09236;">Browse Drinks &amp; Desserts &rarr;</span>
+        </div>
+
+        <div class="gate-card floating-panel combos-choice" onclick="enterCombos()">
+          <div class="gate-icon-ring" style="border-color:#a855f7;">
+            <span style="font-size:2rem;line-height:1;">🍱</span>
+          </div>
+          <div style="font-size:1.35rem;font-weight:800;color:#c084fc;">Combos</div>
+          <div style="font-size:0.88rem;color:var(--text-muted);">
+            Value Meal Combos, Platter Pairings &amp; Chef Special Deals
+          </div>
+          <span class="btn" style="margin-top:6px;background:#9333ea;color:#fff;border-color:#a855f7;">Explore Combos &rarr;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: FULL MENU WORKSPACE (Revealed after choosing Veg or Non-Veg) -->
+    <main id="menu-workspace">
+      <section class="hero-panel floating-panel">
+        <div style="max-width:660px;">
+          <span class="pill pill-red" style="margin-bottom:8px;">Authentic Bistro Flavors &bull; Made Fresh</span>
+          <h2 class="hero-title" style="font-size:clamp(1.5rem,3vw,2.1rem);">Sizzling Flavors Straight to Your Table</h2>
+          <p class="hero-sub">
+            Scroll through categories — the background updates to match each dish category. Add an optional allergy or spice note to any item.
+          </p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end;">
+          <span class="pill pill-accent" id="happy-hour-pill" style="display:none;">Happy Hour Active!</span>
+          <span class="pill" id="total-items-badge">Menu Ready</span>
+        </div>
+      </section>
+
+      <!-- LIVE 4-STAGE ORDER TRACKER -->
+      <section id="active-order-tracker" class="floating-panel" style="display:none;padding:22px;margin-bottom:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <div style="font-size:0.8rem;color:var(--text-muted);text-transform:uppercase;">Active Order Progression</div>
+            <h2 style="margin:2px 0 0;font-size:1.25rem;" id="tracker-title">Order #---</h2>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="pill" id="customer-voice-toggle" style="cursor:pointer;border:1px solid rgba(46,204,113,0.45);background:rgba(46,204,113,0.16);color:#2ecc71;font-weight:700;">🔊 Voice Alerts: ON</button>
+            <span class="pill pill-accent" id="tracker-table-pill">Table --</span>
+          </div>
+        </div>
+        <div class="tracker-steps">
+          <div class="step-chip" data-step="ordered">1. Ordered</div>
+          <div class="step-chip" data-step="preparing">2. Preparing</div>
+          <div class="step-chip" data-step="ready">3. Ready</div>
+          <div class="step-chip" data-step="received">4. Served</div>
+        </div>
+        <div style="margin-top:12px;font-size:0.84rem;color:var(--text-muted);text-align:center;" id="tracker-status-desc">
+          Your order is placed. The kitchen chef is notified!
+        </div>
+      </section>
+
+      <!-- Compact Switcher between Vegetarian, Non-Vegetarian, and Drinks & Desserts -->
+      <div class="diet-switcher-bar">
+        <button type="button" class="diet-switch-btn veg" id="switch-veg" onclick="setDietFilter('VEG')">
+          <span class="diet-indicator veg"></span>
+          <span>Vegetarian</span>
+        </button>
+        <button type="button" class="diet-switch-btn nonveg" id="switch-nonveg" onclick="setDietFilter('NON-VEG')">
+          <span class="diet-indicator nonveg"></span>
+          <span>Non-Vegetarian</span>
+        </button>
+        <button type="button" class="diet-switch-btn drinks" id="switch-drinks" onclick="setDietFilter('DRINKS')">
+          <span style="font-size:1.1rem;line-height:1;">🍹</span>
+          <span>Drinks &amp; Desserts</span>
+        </button>
+        <button type="button" class="diet-switch-btn combos" id="switch-combos" onclick="setDietFilter('COMBOS')">
+          <span style="font-size:1.1rem;line-height:1;">🍱</span>
+          <span>Combos</span>
+        </button>
+      </div>
+
+      <!-- Category Filter Bar -->
+      <div class="category-bar" id="category-bar"></div>
+
+      <!-- Category-Grouped Menu Sections -->
+      <div id="menu-sections-container"></div>
+
+      <!-- Dietary Notes Help Banner -->
+      <section class="floating-panel" style="padding:22px;margin-bottom:60px;">
+        <span class="pill pill-red" style="margin-bottom:8px;">Dietary &amp; Allergy Care</span>
+        <h3 style="margin:0 0 6px;font-size:1.15rem;">Allergic to something or prefer less spice?</h3>
+        <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">
+          You can add an optional note to each food item before adding to cart (e.g. <em>"No nuts", "Less spicy", "Extra hot", "Gluten-free"</em>). Your instructions are delivered directly to the chef's station.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <!-- FLOATING CART BAR -->
+  <div class="floating-cart-bar" id="floating-cart-bar" style="display:none;">
+    <div>
+      <div style="font-weight:700;font-size:1rem;" id="cart-summary-text">0 items selected</div>
+      <div style="font-size:0.84rem;color:var(--text-muted);" id="cart-total-text">Subtotal: ₹0</div>
+    </div>
+    <button class="btn btn-primary" id="open-checkout-btn">View Cart &bull; Order</button>
+  </div>
+
+  <!-- CHECKOUT POPUP MODAL -->
+  <div class="modal-backdrop" id="checkout-modal">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="/images/chilli-bistro-logo.png" style="width:36px;height:36px;border-radius:50%;" />
+          <h2 style="margin:0;font-size:1.3rem;">Order Checkout</h2>
+        </div>
+        <button class="btn" id="close-checkout-btn" type="button" style="padding:6px 12px;">✕</button>
+      </div>
+      <p style="margin:6px 0 14px;font-size:0.84rem;color:var(--text-muted);">
+        Review your dishes, adjust portions, and confirm your details. Payment will be settled at the counter.
+      </p>
+
+      <div id="modal-cart-items" style="display:grid;gap:10px;margin-bottom:14px;"></div>
+
+      <div style="padding:12px;background:rgba(0,0,0,0.28);border-radius:10px;border:1px solid rgba(255,255,255,0.1);margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;font-size:0.88rem;color:var(--text-muted);">
+          <span>Items Subtotal:</span>
+          <span id="modal-subtotal-text">₹0</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:0.88rem;color:var(--text-muted);margin-top:4px;">
+          <span>GST (<span id="modal-gst-rate">5</span>%):</span>
+          <span id="modal-gst-text">₹0</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.12);font-weight:700;">
+          <span style="font-size:1rem;">Grand Total:</span>
+          <span style="font-size:1.35rem;color:#ff7675;" id="modal-grand-total">₹0</span>
+        </div>
+      </div>
+
+      <form id="checkout-form" style="display:grid;gap:12px;">
+        <div>
+          <label style="font-size:0.8rem;color:var(--text-muted);font-weight:600;display:block;margin-bottom:4px;" for="co-table">Table Number *</label>
+          <input class="input" id="co-table" type="number" min="1" required placeholder="Enter Table Number (e.g. 4)" />
+        </div>
+        <div>
+          <label style="font-size:0.8rem;color:var(--text-muted);font-weight:600;display:block;margin-bottom:4px;" for="co-name">Your Full Name *</label>
+          <input class="input" id="co-name" type="text" required placeholder="e.g. Rajesh Kumar" />
+        </div>
+        <div>
+          <label style="font-size:0.8rem;color:var(--text-muted);font-weight:600;display:block;margin-bottom:4px;" for="co-contact">Contact Number *</label>
+          <input class="input" id="co-contact" type="tel" required placeholder="e.g. 9876543210" />
+        </div>
+        <div>
+          <label style="font-size:0.8rem;color:var(--text-muted);font-weight:600;display:block;margin-bottom:4px;">Mode of Payment *</label>
+          <div style="padding:10px 14px;border-radius:8px;background:rgba(211,47,47,0.18);border:1px solid rgba(211,47,47,0.5);color:#ffcdd2;font-size:0.9rem;display:flex;align-items:center;gap:8px;">
+            <span>💵</span> <strong>Counter Payment</strong> (Pay at Counter via Cash, UPI, or Card after dining)
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit" style="margin-top:8px;padding:12px;font-size:1rem;">
+          Confirm Order &bull; Send to Kitchen
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/shared/effects.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var params = new URLSearchParams(window.location.search);
+      var scannedTable = params.get('table') || '';
+      var allMenu = [];
+      var activeDiet = ''; // Empty until customer picks VEG or NON-VEG
+      var activeCategory = 'All';
+      var cart = [];
+      var activeOrderId = localStorage.getItem('cb_active_order_id') || '';
+      var cafeSettings = { gstPercent: 5, happyHourDiscount: 0, happyHourActive: false };
+
+      // Snapshots to prevent menu blinking on background poll
+      var lastMenuSnapshot = '';
+      var lastSettingsSnapshot = '';
+      var lastOrderSnapshot = '';
+
+      var tableBadge = document.getElementById('table-badge');
+      var coTableInput = document.getElementById('co-table');
+
+      if (scannedTable) {
+        tableBadge.textContent = 'Table No. ' + scannedTable;
+        tableBadge.classList.add('pill-red');
+        coTableInput.value = scannedTable;
+      } else {
+        tableBadge.textContent = 'Table: Enter at Checkout';
+      }
+
+      window.enterMenuWithDiet = function (diet) {
+        unlockCustomerVoice();
+        document.getElementById('diet-gate').style.display = 'none';
+        document.getElementById('menu-workspace').classList.add('visible');
+        setDietFilter(diet);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      // Drinks & Desserts gate — opens menu workspace directly in DRINKS section
+      window.enterDrinksAndDesserts = function () {
+        unlockCustomerVoice();
+        document.getElementById('diet-gate').style.display = 'none';
+        document.getElementById('menu-workspace').classList.add('visible');
+        setDietFilter('DRINKS');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      // Combos gate — opens menu workspace directly in COMBOS section
+      window.enterCombos = function () {
+        unlockCustomerVoice();
+        document.getElementById('diet-gate').style.display = 'none';
+        document.getElementById('menu-workspace').classList.add('visible');
+        setDietFilter('COMBOS');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      window.setDietFilter = function (filter) {
+        activeDiet = filter;
+        activeCategory = 'All';
+        if (window.CafeEffects && window.CafeEffects.setDietMode) {
+          window.CafeEffects.setDietMode(filter === 'NON-VEG' ? 'NON-VEG' : 'VEG');
+        }
+        if (filter === 'DRINKS' && window.CafeEffects && window.CafeEffects.setCategoryBackground) {
+          window.CafeEffects.setCategoryBackground('Drinks & Desserts');
+        } else if (filter === 'COMBOS' && window.CafeEffects && window.CafeEffects.setCategoryBackground) {
+          window.CafeEffects.setCategoryBackground('Combos');
+        }
+        document.getElementById('switch-veg').classList.toggle('active', filter === 'VEG');
+        document.getElementById('switch-nonveg').classList.toggle('active', filter === 'NON-VEG');
+        document.getElementById('switch-drinks').classList.toggle('active', filter === 'DRINKS');
+        document.getElementById('switch-combos').classList.toggle('active', filter === 'COMBOS');
+        renderCategories();
+        renderMenu();
+      };
+
+      function fetchMenu() {
+        fetch('/api/menu')
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            var nextMenu = data.menu || [];
+            var nextSettings = data.settings || cafeSettings;
+            var menuSnap = JSON.stringify(nextMenu);
+            var settingsSnap = JSON.stringify(nextSettings);
+
+            // Prevent unnecessary DOM wipe / blinking when nothing changed
+            if (menuSnap === lastMenuSnapshot && settingsSnap === lastSettingsSnapshot) {
+              return;
+            }
+
+            lastMenuSnapshot = menuSnap;
+            lastSettingsSnapshot = settingsSnap;
+            allMenu = nextMenu;
+            cafeSettings = nextSettings;
+
+            if (cafeSettings.happyHourActive && cafeSettings.happyHourDiscount > 0) {
+              document.getElementById('happy-hour-pill').style.display = 'inline-flex';
+              document.getElementById('happy-hour-pill').textContent = 'Happy Hour: ' + cafeSettings.happyHourDiscount + '% OFF!';
+            } else {
+              document.getElementById('happy-hour-pill').style.display = 'none';
+            }
+
+            if (activeDiet) {
+              renderCategories();
+              renderMenu();
+            }
+          });
+      }
+
+      function computeItemPrice(item, portion) {
+        var base = (portion === 'half' && item.priceHalf) ? item.priceHalf : item.price;
+        var discount = (item.offerPercent || 0);
+        if (cafeSettings.happyHourActive) {
+          discount += (cafeSettings.happyHourDiscount || 0);
+        }
+        if (discount > 90) discount = 90;
+        if (discount <= 0) return base;
+        return Math.round(base * (1 - discount / 100));
+      }
+
+      // Canonical category order — only these names appear as pills (never individual dish names)
+      var CANONICAL_CATEGORIES = [
+        'Salads & Chaats', 'Raitas', 'Continental', 'Tandoor Se',
+        'Main Course', 'Snacks & Combos', 'Combos', 'Desserts', 'Chinese',
+        'Rice & Biryani', 'Thalis', 'Beverages', 'Drinks & Desserts'
+      ];
+
+      function isComboItem(it) {
+        return it.category === 'Combos' || it.subCategory === 'Combos';
+      }
+
+      function renderCategories() {
+        var filtered = allMenu.filter(function (it) {
+          if (activeDiet === 'VEG') return it.isVeg === true;
+          if (activeDiet === 'NON-VEG') return it.isVeg === false;
+          if (activeDiet === 'DRINKS') return it.category === 'Beverages' || it.category === 'Desserts';
+          if (activeDiet === 'COMBOS') return isComboItem(it);
+          return true;
+        });
+
+        var badgeLabel = activeDiet === 'VEG' ? 'Veg Dishes' : (activeDiet === 'NON-VEG' ? 'Non-Veg Dishes' : (activeDiet === 'DRINKS' ? 'Drinks & Desserts' : 'Combos'));
+        document.getElementById('total-items-badge').textContent = filtered.length + ' ' + badgeLabel;
+
+        // Determine which canonical categories have at least one item in the filtered set
+        var presentRaw = {};
+        filtered.forEach(function (it) { presentRaw[it.category] = true; });
+
+        var cats = ['All'];
+        if (activeDiet === 'DRINKS') {
+          if (presentRaw['Beverages']) cats.push('Beverages');
+          if (presentRaw['Desserts']) cats.push('Desserts');
+        } else if (activeDiet === 'COMBOS') {
+          if (filtered.some(function (it) { return it.isVeg === true; })) cats.push('Veg Combos');
+          if (filtered.some(function (it) { return it.isVeg === false; })) cats.push('Non-Veg Combos');
+        } else {
+          // Also replace Beverages + Desserts with the combined 'Drinks & Desserts' pill
+          var hasDrinksOrDesserts = presentRaw['Beverages'] || presentRaw['Desserts'];
+          CANONICAL_CATEGORIES.forEach(function (cat) {
+            if (cat === 'Drinks & Desserts') {
+              if (hasDrinksOrDesserts) cats.push('Drinks & Desserts');
+            } else if (cat === 'Beverages' || cat === 'Desserts') {
+              // Skip — merged into Drinks & Desserts
+            } else if (presentRaw[cat]) {
+              cats.push(cat);
+            }
+          });
+          // If activeCategory is now Beverages or Desserts, redirect to combined pill
+          if (activeCategory === 'Beverages' || activeCategory === 'Desserts') activeCategory = 'Drinks & Desserts';
+        }
+        if (cats.indexOf(activeCategory) === -1) activeCategory = 'All';
+
+        var bar = document.getElementById('category-bar');
+        bar.innerHTML = '';
+        cats.forEach(function (cat) {
+          var btn = document.createElement('button');
+          btn.className = 'cat-btn' + (cat === activeCategory ? ' active' : '');
+          btn.textContent = cat;
+          btn.onclick = function () {
+            activeCategory = cat;
+            if (window.CafeEffects && window.CafeEffects.setCategoryBackground) {
+              window.CafeEffects.setCategoryBackground(cat === 'All' ? 'default' : cat);
+            }
+            renderCategories();
+            renderMenu();
+          };
+          bar.appendChild(btn);
+        });
+      }
+
+      function renderMenu() {
+        var container = document.getElementById('menu-sections-container');
+        container.innerHTML = '';
+
+        var filtered = allMenu.filter(function (it) {
+          if (activeDiet === 'VEG' && !it.isVeg) return false;
+          if (activeDiet === 'NON-VEG' && it.isVeg) return false;
+          if (activeDiet === 'DRINKS' && it.category !== 'Beverages' && it.category !== 'Desserts') return false;
+          if (activeDiet === 'COMBOS') {
+            if (!isComboItem(it)) return false;
+            if (activeCategory === 'Veg Combos' && !it.isVeg) return false;
+            if (activeCategory === 'Non-Veg Combos' && it.isVeg) return false;
+            return true;
+          }
+          if (activeCategory === 'Drinks & Desserts') {
+            if (it.category !== 'Beverages' && it.category !== 'Desserts') return false;
+          } else if (activeCategory !== 'All' && it.category !== activeCategory) {
+            return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="floating-panel" style="padding:28px;text-align:center;color:var(--text-muted);">No items match this filter right now.</div>';
+          return;
+        }
+
+        // Group items by category so scrolling naturally triggers category background changes
+        var grouped = {};
+        var categoryOrder = [];
+        filtered.forEach(function (it) {
+          if (!grouped[it.category]) {
+            grouped[it.category] = [];
+            categoryOrder.push(it.category);
+          }
+          grouped[it.category].push(it);
+        });
+
+        categoryOrder.forEach(function (catName) {
+          var catItems = grouped[catName];
+
+          var header = document.createElement('div');
+          header.className = 'cat-section-header floating-panel';
+          header.setAttribute('data-category-trigger', catName);
+          header.innerHTML =
+            '<h3 style="margin:0;font-size:1.25rem;font-weight:800;">' + escapeHtml(catName) + '</h3>' +
+            '<span class="pill">' + catItems.length + ' items</span>';
+          container.appendChild(header);
+
+          var grid = document.createElement('div');
+          grid.className = 'menu-grid';
+
+          catItems.forEach(function (item) {
+            var card = document.createElement('div');
+            card.className = 'menu-card floating-panel' + (!item.available ? ' unavailable' : '');
+
+            var hasHalf = Boolean(item.priceHalf);
+            var finalFullPrice = computeItemPrice(item, 'full');
+            var finalHalfPrice = hasHalf ? computeItemPrice(item, 'half') : null;
+
+            var offerTag = '';
+            if (item.offerPercent > 0) {
+              offerTag = '<span class="pill pill-red">' + escapeHtml(item.offerText || (item.offerPercent + '% OFF')) + '</span>';
+            } else if (item.tag) {
+              offerTag = '<span class="pill pill-accent">' + escapeHtml(item.tag) + '</span>';
+            }
+
+            var portionToggleHtml = '';
+            if (hasHalf) {
+              portionToggleHtml =
+                '<div class="portion-toggle" data-portion-wrap="' + escapeHtml(item.id) + '">' +
+                  '<button type="button" class="portion-btn" data-portion="half" onclick="selectPortion(\'' + escapeHtml(item.id) + '\', \'half\')">Half ₹' + finalHalfPrice + '</button>' +
+                  '<button type="button" class="portion-btn active" data-portion="full" onclick="selectPortion(\'' + escapeHtml(item.id) + '\', \'full\')">Full ₹' + finalFullPrice + '</button>' +
+                '</div>';
+            }
+
+            card.innerHTML =
+              '<div>' +
+                '<div class="menu-card-head">' +
+                  '<div style="display:flex;align-items:center;gap:8px;">' +
+                    '<span class="diet-indicator ' + (item.isVeg ? 'veg' : 'nonveg') + '"></span>' +
+                    '<span style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;">' + escapeHtml(item.subCategory || item.category) + '</span>' +
+                  '</div>' +
+                  offerTag +
+                '</div>' +
+                '<h3 class="menu-name">' + escapeHtml(item.name) + '</h3>' +
+                '<p class="menu-desc">' + escapeHtml(item.description || '') + '</p>' +
+              '</div>' +
+              '<div style="display:flex;flex-direction:column;gap:10px;margin-top:12px;">' +
+                portionToggleHtml +
+                '<div class="price-row">' +
+                  '<span class="price-final" id="price-disp-' + escapeHtml(item.id) + '">₹' + finalFullPrice + '</span>' +
+                  (item.offerPercent > 0 ? '<span class="price-orig">₹' + item.price + '</span>' : '') +
+                '</div>' +
+                '<div>' +
+                  '<input type="text" class="input note-input" placeholder="Optional note: no nuts, spicy, less sugar, etc." data-note-for="' + escapeHtml(item.id) + '" />' +
+                '</div>' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+                  (!item.available ? '<span style="color:#ff5252;font-weight:700;font-size:0.85rem;">Out of Stock</span>' : '<span style="font-size:0.75rem;color:var(--text-muted);">Note is optional</span>') +
+                  '<button class="btn btn-primary" ' + (!item.available ? 'disabled' : '') + ' data-add-btn="' + escapeHtml(item.id) + '">+ Add to Cart</button>' +
+                '</div>' +
+              '</div>';
+
+            grid.appendChild(card);
+          });
+
+          container.appendChild(grid);
+        });
+
+        var btns = container.querySelectorAll('[data-add-btn]');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].onclick = function () {
+            var id = this.getAttribute('data-add-btn');
+            var noteInput = container.querySelector('[data-note-for="' + id + '"]');
+            var note = noteInput ? noteInput.value.trim() : '';
+            var wrap = container.querySelector('[data-portion-wrap="' + id + '"]');
+            var portion = 'full';
+            if (wrap) {
+              var activeBtn = wrap.querySelector('.portion-btn.active');
+              if (activeBtn) portion = activeBtn.getAttribute('data-portion');
+            }
+            addToCart(id, portion, note);
+            if (noteInput) noteInput.value = '';
+          };
+        }
+
+        if (window.CafeEffects && window.CafeEffects.updateBackgroundOnScroll) {
+          window.CafeEffects.updateBackgroundOnScroll();
+        }
+      }
+
+      window.selectPortion = function (itemId, portion) {
+        var wrap = document.querySelector('[data-portion-wrap="' + itemId + '"]');
+        if (!wrap) return;
+        var btns = wrap.querySelectorAll('.portion-btn');
+        btns.forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-portion') === portion);
+        });
+        var item = allMenu.find(function (m) { return m.id === itemId; });
+        if (item) {
+          var p = computeItemPrice(item, portion);
+          var disp = document.getElementById('price-disp-' + itemId);
+          if (disp) disp.textContent = '₹' + p;
+        }
+      };
+
+      function addToCart(itemId, portion, note) {
+        var item = allMenu.find(function (m) { return m.id === itemId; });
+        if (!item || !item.available) return;
+
+        var price = computeItemPrice(item, portion);
+        var existing = cart.find(function (c) {
+          return c.id === itemId && c.portion === portion && c.note === note;
+        });
+
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({
+            id: item.id,
+            name: item.name,
+            portion: portion,
+            price: price,
+            qty: 1,
+            note: note,
+            isVeg: item.isVeg
+          });
+        }
+
+        updateCartBar();
+        if (window.CafeEffects) {
+          window.CafeEffects.showToast('Added ' + item.name + (portion === 'half' ? ' (Half)' : '') + ' to cart');
+        }
+      }
+
+      function updateCartBar() {
+        var bar = document.getElementById('floating-cart-bar');
+        var totalQty = 0;
+        var subtotal = 0;
+        cart.forEach(function (c) {
+          totalQty += c.qty;
+          subtotal += c.price * c.qty;
+        });
+
+        if (totalQty === 0) {
+          bar.style.display = 'none';
+          return;
+        }
+        bar.style.display = 'flex';
+        document.getElementById('cart-summary-text').textContent = totalQty + ' item' + (totalQty > 1 ? 's' : '') + ' in cart';
+        document.getElementById('cart-total-text').textContent = 'Subtotal: ₹' + subtotal;
+      }
+
+      function renderModalCart() {
+        var container = document.getElementById('modal-cart-items');
+        container.innerHTML = '';
+        var subtotal = 0;
+
+        cart.forEach(function (entry, idx) {
+          var itemTotal = entry.price * entry.qty;
+          subtotal += itemTotal;
+
+          var row = document.createElement('div');
+          row.className = 'cart-item-row';
+          row.innerHTML =
+            '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+              '<div style="display:flex;align-items:center;gap:8px;">' +
+                '<span class="diet-indicator ' + (entry.isVeg ? 'veg' : 'nonveg') + '"></span>' +
+                '<strong>' + escapeHtml(entry.name) + (entry.portion === 'half' ? ' (Half)' : '') + '</strong>' +
+              '</div>' +
+              '<div style="font-weight:700;color:#ff7675;">₹' + itemTotal + '</div>' +
+            '</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">' +
+              '<span style="font-size:0.8rem;color:var(--text-muted);">₹' + entry.price + ' &times; ' + entry.qty + '</span>' +
+              '<div style="display:inline-flex;gap:6px;align-items:center;">' +
+                '<button type="button" class="btn" style="padding:2px 8px;font-size:0.85rem;" data-dec="' + idx + '">-</button>' +
+                '<span style="font-weight:700;padding:0 4px;">' + entry.qty + '</span>' +
+                '<button type="button" class="btn" style="padding:2px 8px;font-size:0.85rem;" data-inc="' + idx + '">+</button>' +
+              '</div>' +
+            '</div>' +
+            '<input type="text" class="input note-input" style="margin-top:4px;" value="' + escapeAttr(entry.note) + '" placeholder="Special dietary / cooking instructions..." data-edit-note="' + idx + '" />';
+          container.appendChild(row);
+        });
+
+        var gstRate = cafeSettings.gstPercent || 5;
+        var gst = Math.round(subtotal * (gstRate / 100));
+        var grand = subtotal + gst;
+
+        document.getElementById('modal-subtotal-text').textContent = '₹' + subtotal;
+        document.getElementById('modal-gst-rate').textContent = gstRate;
+        document.getElementById('modal-gst-text').textContent = '₹' + gst;
+        document.getElementById('modal-grand-total').textContent = '₹' + grand;
+
+        var decs = container.querySelectorAll('[data-dec]');
+        for (var i = 0; i < decs.length; i++) {
+          decs[i].onclick = function () {
+            var index = parseInt(this.getAttribute('data-dec'), 10);
+            cart[index].qty -= 1;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            updateCartBar();
+            if (cart.length === 0) closeModal();
+            else renderModalCart();
+          };
+        }
+        var incs = container.querySelectorAll('[data-inc]');
+        for (var j = 0; j < incs.length; j++) {
+          incs[j].onclick = function () {
+            var index = parseInt(this.getAttribute('data-inc'), 10);
+            cart[index].qty += 1;
+            updateCartBar();
+            renderModalCart();
+          };
+        }
+        var editNotes = container.querySelectorAll('[data-edit-note]');
+        for (var k = 0; k < editNotes.length; k++) {
+          editNotes[k].oninput = function () {
+            var index = parseInt(this.getAttribute('data-edit-note'), 10);
+            cart[index].note = this.value;
+          };
+        }
+      }
+
+      var modal = document.getElementById('checkout-modal');
+      function openModal() {
+        renderModalCart();
+        modal.classList.add('open');
+      }
+      function closeModal() {
+        modal.classList.remove('open');
+      }
+
+      document.getElementById('open-checkout-btn').onclick = openModal;
+      document.getElementById('close-checkout-btn').onclick = closeModal;
+
+      document.getElementById('checkout-form').onsubmit = function (e) {
+        e.preventDefault();
+        if (cart.length === 0) return;
+
+        var payload = {
+          tableNumber: document.getElementById('co-table').value.trim(),
+          customerName: document.getElementById('co-name').value.trim(),
+          contactNumber: document.getElementById('co-contact').value.trim(),
+          items: cart
+        };
+
+        fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (data.error) {
+              if (window.CafeEffects) window.CafeEffects.showToast(data.error);
+              return;
+            }
+            activeOrderId = data.order.id;
+            localStorage.setItem('cb_active_order_id', activeOrderId);
+            lastSpokenOrderKey = data.order.id + ':' + data.order.status;
+            localStorage.setItem('cb_last_spoken_order_key', lastSpokenOrderKey);
+            unlockCustomerVoice();
+            cart = [];
+            updateCartBar();
+            closeModal();
+            lastOrderSnapshot = JSON.stringify(data.order);
+            renderOrderTracker(data.order);
+            if (window.CafeEffects) {
+              window.CafeEffects.showToast('Order placed successfully for Table ' + data.order.tableNumber + '!');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+      };
+
+      var customerVoiceEnabled = true;
+      var customerVoiceUnlocked = false;
+      var lastSpokenOrderKey = localStorage.getItem('cb_last_spoken_order_key') || '';
+
+      function unlockCustomerVoice() {
+        if (customerVoiceUnlocked || !('speechSynthesis' in window)) return;
+        try {
+          var prime = new SpeechSynthesisUtterance('');
+          prime.volume = 0;
+          window.speechSynthesis.speak(prime);
+          customerVoiceUnlocked = true;
+        } catch (e) {}
+      }
+
+      function updateVoiceToggleUI() {
+        var btn = document.getElementById('customer-voice-toggle');
+        if (!btn) return;
+        if (customerVoiceEnabled) {
+          btn.textContent = '🔊 Voice Alerts: ON';
+          btn.style.borderColor = 'rgba(46,204,113,0.45)';
+          btn.style.background = 'rgba(46,204,113,0.16)';
+          btn.style.color = '#2ecc71';
+        } else {
+          btn.textContent = '🔇 Voice Alerts: OFF';
+          btn.style.borderColor = 'rgba(255,255,255,0.2)';
+          btn.style.background = 'rgba(255,255,255,0.08)';
+          btn.style.color = 'var(--text-muted)';
+        }
+      }
+
+      document.getElementById('customer-voice-toggle').onclick = function () {
+        customerVoiceEnabled = !customerVoiceEnabled;
+        updateVoiceToggleUI();
+        if (customerVoiceEnabled) {
+          unlockCustomerVoice();
+          speakCustomerPhrase('Voice alerts enabled for your Chilli Bistro order.');
+        } else if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      };
+
+      function speakCustomerPhrase(phrase) {
+        if (!customerVoiceEnabled || !('speechSynthesis' in window)) return;
+        if (window.CafeEffects && window.CafeEffects.speakHumanFemale) {
+          window.CafeEffects.speakHumanFemale(phrase, { rate: 0.94, pitch: 1.06 });
+        } else {
+          try {
+            window.speechSynthesis.cancel();
+            var utter = new SpeechSynthesisUtterance(phrase);
+            utter.lang = 'en-IN';
+            utter.rate = 0.94;
+            utter.pitch = 1.06;
+            utter.volume = 1;
+            window.speechSynthesis.speak(utter);
+          } catch (e) {}
+        }
+      }
+
+      function announceCustomerOrderStatus(order) {
+        if (!order || !order.status) return;
+        var key = order.id + ':' + order.status;
+        if (key === lastSpokenOrderKey) return;
+        lastSpokenOrderKey = key;
+        localStorage.setItem('cb_last_spoken_order_key', key);
+
+        var tNum = order.tableNumber || '';
+        var spokenMessages = {
+          'preparing': 'Table ' + tNum + ', your order is now being prepared by our chef.',
+          'ready': 'Table ' + tNum + ', your order is ready!',
+          'received': 'Table ' + tNum + ', your order has been served. Enjoy your meal at Chilli Bistro!'
+        };
+        var msg = spokenMessages[order.status];
+        if (!msg) return;
+
+        speakCustomerPhrase(msg);
+        if (window.CafeEffects) {
+          window.CafeEffects.showToast(msg);
+        }
+      }
+
+      function renderOrderTracker(order) {
+        if (!order) return;
+        var panel = document.getElementById('active-order-tracker');
+        panel.style.display = 'block';
+        document.getElementById('tracker-title').textContent = 'Order #' + order.id + ' • ' + order.customerName;
+        document.getElementById('tracker-table-pill').textContent = 'Table ' + order.tableNumber;
+
+        var flow = ['ordered', 'preparing', 'ready', 'received'];
+        var currentIdx = flow.indexOf(order.status);
+        var chips = panel.querySelectorAll('.step-chip');
+
+        for (var i = 0; i < chips.length; i++) {
+          var step = chips[i].getAttribute('data-step');
+          var idx = flow.indexOf(step);
+          chips[i].classList.remove('active', 'done');
+          if (idx < currentIdx) chips[i].classList.add('done');
+          else if (idx === currentIdx) {
+            chips[i].classList.add(order.status === 'received' ? 'done' : 'active');
+          }
+        }
+
+        var descs = {
+          'ordered': 'Order placed! The chef has received your table ticket.',
+          'preparing': 'Chef is preparing your dishes fresh in the kitchen...',
+          'ready': 'Your order is hot and ready for delivery to Table ' + order.tableNumber + '!',
+          'received': 'Order served! Enjoy your meal at Chilli Bistro.'
+        };
+        document.getElementById('tracker-status-desc').textContent = descs[order.status] || '';
+      }
+
+      function fetchActiveOrder() {
+        if (!activeOrderId) return;
+        fetch('/api/orders')
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            var orders = data.orders || [];
+            var found = orders.find(function (o) { return o.id === activeOrderId; });
+            if (found) {
+              var snap = JSON.stringify(found);
+              if (snap !== lastOrderSnapshot) {
+                lastOrderSnapshot = snap;
+                renderOrderTracker(found);
+                announceCustomerOrderStatus(found);
+              }
+            }
+          });
+      }
+
+      function connectSSE() {
+        if (!('EventSource' in window)) return;
+        var es = new EventSource('/api/events');
+        es.addEventListener('menu_updated', function (ev) {
+          var data = JSON.parse(ev.data);
+          var nextMenu = data.menu || [];
+          var snap = JSON.stringify(nextMenu);
+          if (snap !== lastMenuSnapshot) {
+            lastMenuSnapshot = snap;
+            allMenu = nextMenu;
+            if (activeDiet) {
+              renderCategories();
+              renderMenu();
+            }
+          }
+        });
+        es.addEventListener('order_updated', function (ev) {
+          var data = JSON.parse(ev.data);
+          if (data.order && data.order.id === activeOrderId) {
+            lastOrderSnapshot = JSON.stringify(data.order);
+            renderOrderTracker(data.order);
+            announceCustomerOrderStatus(data.order);
+          }
+        });
+        es.addEventListener('settings_updated', function (ev) {
+          var data = JSON.parse(ev.data);
+          cafeSettings = data.settings || cafeSettings;
+          lastSettingsSnapshot = JSON.stringify(cafeSettings);
+          if (activeDiet) {
+            renderCategories();
+            renderMenu();
+          }
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, function (s) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s];
+        });
+      }
+      function escapeAttr(str) {
+        return escapeHtml(str);
+      }
+
+      fetchMenu();
+      fetchActiveOrder();
+      connectSSE();
+      setInterval(function () {
+        fetchMenu();
+        fetchActiveOrder();
+      }, 4000);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Chilli Bistro — Manager Command Center</title>
+  <link rel="stylesheet" href="/shared/theme.css" />
+  <style>
+    .mgr-header {
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo-small {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid #f09236;
+      box-shadow: 0 0 12px rgba(211, 47, 47, 0.4);
+    }
+
+    /* 5-PAGE MANAGER TAB NAVIGATION (Exact User Specification) */
+    .mgr-nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+      padding: 6px;
+      border-radius: 14px;
+      background: rgba(14, 13, 18, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .mgr-nav-tab {
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mgr-nav-tab:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .mgr-nav-tab.active {
+      background: linear-gradient(135deg, #d32f2f, #f09236);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(211, 47, 47, 0.35);
+    }
+
+    .mgr-view {
+      display: none;
+    }
+
+    .mgr-view.active {
+      display: block;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      padding: 16px 20px;
+    }
+
+    .kpi-num {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #ff7675;
+      margin-top: 4px;
+    }
+
+    .section-panel {
+      padding: 24px;
+      margin-bottom: 26px;
+    }
+
+    .table-board {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .table-tile {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .table-tile.state-ordered {
+      border-color: #ff5252;
+      background: rgba(211, 47, 47, 0.15);
+    }
+
+    .table-tile.state-preparing,
+    .table-tile.state-ready {
+      border-color: #3498db;
+      background: rgba(52, 152, 219, 0.12);
+    }
+
+    .table-tile.state-received {
+      border-color: #2ecc71;
+      background: rgba(46, 204, 113, 0.12);
+    }
+
+    .order-row {
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .menu-editor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .edit-card {
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: grid;
+      gap: 10px;
+    }
+
+    /* Modal Backdrop for View Bill / Print */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 7, 10, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media print {
+      @page {
+        size: 80mm auto;
+        margin: 3mm;
+      }
+      html, body {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      .page-shell,
+      #bg-stage,
+      #bg-vignette,
+      #cursor-dot,
+      #cursor-ring,
+      #cursor-glow,
+      .toast,
+      .no-print {
+        display: none !important;
+      }
+      #print-modal {
+        position: static !important;
+        display: block !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow: visible !important;
+      }
+      #print-voucher-area {
+        position: static !important;
+        display: block !important;
+        width: 74mm !important;
+        max-width: 74mm !important;
+        margin: 0 !important;
+        padding: 3mm 2mm !important;
+        color: #000 !important;
+        background: #fff !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+    }
+
+    .bill-receipt-paper {
+      background: #ffffff;
+      color: #111111;
+      padding: 18px 14px;
+      border-radius: 4px;
+      font-family: 'Courier New', Courier, monospace;
+      width: 300px;
+      max-width: 300px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      border-top: 3px dashed #555;
+      border-bottom: 3px dashed #555;
+    }
+
+    /* Manager Login Gate (shown before opening anything) */
+    #manager-login-gate {
+      min-height: 68vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0 40px;
+    }
+
+    .login-gate-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 32px 28px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+    }
+
+    #manager-workspace {
+      display: none;
+    }
+
+    #manager-workspace.visible {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <!-- Header -->
+    <header class="mgr-header floating-panel" data-reveal>
+      <div class="brand-block">
+        <img src="/images/chilli-bistro-logo.png" alt="Chilli Bistro" class="brand-logo-small" />
+        <div>
+          <span class="pill pill-red" style="margin-bottom:4px;">Chilli Bistro Command Hub</span>
+          <h1 class="hero-title" style="font-size:clamp(1.6rem,2.8vw,2.2rem);">Manager Control &amp; Analytics</h1>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <span class="pill pill-veg">Real-Time Sync Active</span>
+        <button type="button" class="btn btn-outline" id="mgr-logout-btn" style="display:none;padding:7px 14px;font-size:0.82rem;">🔒 Lock</button>
+      </div>
+    </header>
+
+    <!-- MANAGER LOGIN GATE (Nothing opens until Login ID & Password are verified) -->
+    <section id="manager-login-gate">
+      <div class="login-gate-card floating-panel">
+        <div style="text-align:center;margin-bottom:22px;">
+          <span class="pill pill-red" style="margin-bottom:10px;">Restricted Access</span>
+          <h2 class="hero-title" style="font-size:1.65rem;margin:4px 0 6px;">Manager Portal Login</h2>
+          <p style="margin:0;font-size:0.88rem;color:var(--text-muted);">
+            Enter your Login ID and Password to open Manager Controls &amp; Analytics.
+          </p>
+        </div>
+
+        <form id="manager-login-form" style="display:flex;flex-direction:column;gap:14px;">
+          <div>
+            <label for="mgr-login-id" style="display:block;font-size:0.82rem;color:var(--text-muted);margin-bottom:6px;font-weight:600;">Login ID</label>
+            <input class="input" id="mgr-login-id" type="text" placeholder="Enter Login ID" autocomplete="username" required style="width:100%;" />
+          </div>
+
+          <div>
+            <label for="mgr-login-password" style="display:block;font-size:0.82rem;color:var(--text-muted);margin-bottom:6px;font-weight:600;">Password</label>
+            <div style="position:relative;display:flex;align-items:center;">
+              <input class="input" id="mgr-login-password" type="password" placeholder="Enter Password" autocomplete="current-password" required style="width:100%;padding-right:44px;" />
+              <button type="button" id="toggle-pass-btn" aria-label="Show or hide password" style="position:absolute;right:10px;background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1rem;padding:4px;">👁️</button>
+            </div>
+          </div>
+
+          <div id="mgr-login-error" style="display:none;padding:10px 12px;border-radius:10px;background:rgba(231,76,60,0.18);border:1px solid rgba(231,76,60,0.5);color:#ff8a80;font-size:0.84rem;text-align:center;">
+            Invalid Login ID or Password.
+          </div>
+
+          <button class="btn btn-primary" type="submit" id="mgr-login-submit" style="width:100%;margin-top:4px;padding:12px;">
+            Unlock Manager Dashboard &rarr;
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- MANAGER WORKSPACE (Hidden until authenticated) -->
+    <div id="manager-workspace">
+    <!-- 5 DISTINCT MANAGER TABS -->
+    <nav class="mgr-nav-tabs floating-panel" data-reveal data-delay="40">
+      <button class="mgr-nav-tab active" data-tab="view-p1">📊 Page 1: Live Sales &amp; Orders</button>
+      <button class="mgr-nav-tab" data-tab="view-p2">🍽️ Page 2: Menu &amp; Pricing Controls</button>
+      <button class="mgr-nav-tab" data-tab="view-p3">📑 Page 3: GST &amp; Accounting Exports</button>
+      <button class="mgr-nav-tab" data-tab="view-p4">📈 Page 4: Revenue Trends &amp; Monthly</button>
+      <button class="mgr-nav-tab" data-tab="view-p5">💳 Page 5: Gross/Net Sales &amp; Payment Split</button>
+      <button class="mgr-nav-tab" data-tab="view-p6">🍱 Page 6: Add Combos</button>
+    </nav>
+
+    <!-- ================= PAGE 1: LIVE SALES & OPERATIONAL SNAPSHOT ================= -->
+    <div id="view-p1" class="mgr-view active">
+      <section class="kpi-grid" data-reveal data-delay="60">
+        <div class="kpi-card floating-panel">
+          <div style="font-size:0.8rem;color:var(--text-muted);text-transform:uppercase;">Today's Active Orders</div>
+          <div class="kpi-num" id="kpi-active-orders">0</div>
+        </div>
+        <div class="kpi-card floating-panel">
+          <div style="font-size:0.8rem;color:var(--text-muted);text-transform:uppercase;">Served / Received Tables</div>
+          <div class="kpi-num" id="kpi-received-orders" style="color:#2ecc71;">0</div>
+        </div>
+        <div class="kpi-card floating-panel">
+          <div style="font-size:0.8rem;color:var(--text-muted);text-transform:uppercase;">Total Menu Items</div>
+          <div class="kpi-num" id="kpi-menu-count" style="color:#f09236;">0</div>
+        </div>
+        <div class="kpi-card floating-panel">
+          <div style="font-size:0.8rem;color:var(--text-muted);text-transform:uppercase;">Today's Gross Sales</div>
+          <div class="kpi-num" id="kpi-gross-revenue">₹0</div>
+        </div>
+      </section>
+
+      <!-- Table Status Grid (Which table ordered, which received) -->
+      <section class="section-panel floating-panel" data-reveal>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+          <div>
+            <h2 style="margin:0;font-size:1.3rem;">Table Live Order &amp; Delivery Monitoring</h2>
+            <div style="font-size:0.84rem;color:var(--text-muted);">See exactly which table placed an order and which table has received their food.</div>
+          </div>
+        </div>
+        <div class="table-board" id="table-board"></div>
+      </section>
+
+      <!-- Live Order Feed & Print Bill Trigger -->
+      <section class="section-panel floating-panel" data-reveal>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+          <div>
+            <h2 style="margin:0;font-size:1.3rem;">Live Orders Feed &amp; Bill Generation</h2>
+            <div style="font-size:0.84rem;color:var(--text-muted);">Customer details, dietary notes, counter payment status, and one-click bill printing.</div>
+          </div>
+        </div>
+        <div id="orders-list"></div>
+      </section>
+    </div>
+
+    <!-- ================= PAGE 2: MENU & PRICING CONTROLS ================= -->
+    <div id="view-p2" class="mgr-view">
+      <!-- CSV Menu Import (User requirement: Can Import CSV file to import menu) -->
+      <section class="section-panel floating-panel" data-reveal>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+          <div>
+            <h2 style="margin:0;font-size:1.3rem;">Import Menu from CSV File</h2>
+            <div style="font-size:0.84rem;color:var(--text-muted);">Upload a CSV to <strong>add new items</strong> — existing items are kept. (Name, Category, SubCategory, IsVeg, Price, HalfPrice, OfferPercent)</div>
+          </div>
+          <a class="btn" href="/api/manager/export/menu-xls" download style="font-size:0.8rem;">📊 Download Decorative Menu (.xls)</a>
+        </div>
+
+        <!-- Animated Drag & Drop Drop Zone -->
+        <div id="csv-drop-zone" style="
+          border: 2px dashed rgba(240,146,54,0.5);
+          border-radius: 16px;
+          padding: 36px 24px;
+          text-align: center;
+          cursor: pointer;
+          transition: all 0.25s ease;
+          background: rgba(240,146,54,0.06);
+          position: relative;
+          overflow: hidden;
+        " onclick="document.getElementById('csv-file-input').click()">
+          <!-- Animated pulse ring -->
+          <div style="position:absolute;inset:0;pointer-events:none;border-radius:14px;overflow:hidden;">
+            <div id="csv-drop-pulse" style="
+              position:absolute;inset:-2px;
+              border:2px solid rgba(240,146,54,0);
+              border-radius:16px;
+              animation: csvPulse 2.4s ease-in-out infinite;
+            "></div>
+          </div>
+
+          <div id="csv-drop-icon" style="font-size:2.8rem;margin-bottom:10px;transition:transform 0.3s ease;">📂</div>
+          <div id="csv-drop-title" style="font-size:1.05rem;font-weight:700;color:#f09236;margin-bottom:4px;">
+            Drag &amp; Drop your CSV here
+          </div>
+          <div id="csv-drop-sub" style="font-size:0.82rem;color:var(--text-muted);">
+            or <span style="color:#f09236;text-decoration:underline;cursor:pointer;">click to browse</span> your file system
+          </div>
+          <div id="csv-file-name" style="display:none;margin-top:12px;padding:8px 14px;background:rgba(240,146,54,0.15);border:1px solid rgba(240,146,54,0.4);border-radius:8px;font-size:0.86rem;color:#f09236;font-weight:600;"></div>
+
+          <input type="file" id="csv-file-input" accept=".csv" style="display:none;" />
+        </div>
+
+        <!-- Progress bar (hidden until upload) -->
+        <div id="csv-progress-wrap" style="display:none;margin-top:14px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-muted);margin-bottom:5px;">
+            <span id="csv-progress-label">Uploading...</span>
+            <span id="csv-progress-pct">0%</span>
+          </div>
+          <div style="height:6px;background:rgba(255,255,255,0.1);border-radius:999px;overflow:hidden;">
+            <div id="csv-progress-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#f09236,#ff5252);border-radius:999px;transition:width 0.3s ease;"></div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center;">
+          <button class="btn btn-primary" id="import-csv-btn" type="button" style="min-width:200px;">
+            ☁️ Upload &amp; Add to Menu
+          </button>
+          <button class="btn btn-outline" id="undo-csv-btn" type="button" title="Revert changes made by the last CSV upload">
+            ↩️ Undo Last CSV
+          </button>
+          <button class="btn btn-outline" id="reset-original-menu-btn" type="button" style="border-color:rgba(255,82,82,0.45);color:#ff8a80;" title="Restore the original 366-item Chilli Bistro menu">
+            🔄 Reset to Original Menu
+          </button>
+          <div id="csv-import-result" style="font-size:0.84rem;color:var(--text-muted);"></div>
+        </div>
+
+        <style>
+          @keyframes csvPulse {
+            0%,100% { border-color: rgba(240,146,54,0); box-shadow: 0 0 0 0 rgba(240,146,54,0); }
+            50% { border-color: rgba(240,146,54,0.45); box-shadow: 0 0 18px 4px rgba(240,146,54,0.12); }
+          }
+          #csv-drop-zone.drag-over {
+            border-color: #f09236 !important;
+            background: rgba(240,146,54,0.14) !important;
+            transform: scale(1.012);
+          }
+          #csv-drop-zone.drag-over #csv-drop-icon { transform: scale(1.3) rotate(-8deg); }
+          #csv-drop-zone.has-file { border-color: rgba(46,204,113,0.5); background: rgba(46,204,113,0.07); }
+          #csv-drop-zone.has-file #csv-drop-title { color: #2ecc71; }
+        </style>
+      </section>
+
+      <!-- Add New Item -->
+      <section class="section-panel floating-panel" data-reveal>
+        <h2 style="margin:0 0 14px;font-size:1.3rem;">Add New Menu Item</h2>
+        <form id="add-item-form" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px;">
+          <div>
+            <label style="font-size:0.78rem;color:var(--text-muted);">Dish Name *</label>
+            <input class="input" id="new-item-name" required placeholder="e.g. Chilli Paneer Roll" />
+          </div>
+          <div>
+            <label style="font-size:0.78rem;color:var(--text-muted);">Category *</label>
+            <input class="input" id="new-item-cat" required placeholder="e.g. Chinese, Tandoor Se" />
+          </div>
+          <div>
+            <label style="font-size:0.78rem;color:var(--text-muted);">Diet Type *</label>
+            <select class="select" id="new-item-diet">
+              <option value="true">VEG</option>
+              <option value="false">NON-VEG</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.78rem;color:var(--text-muted);">Full Price (₹) *</label>
+            <input class="input" id="new-item-price" type="number" min="1" required placeholder="e.g. 249" />
+          </div>
+          <div>
+            <label style="font-size:0.78rem;color:var(--text-muted);">Half Price (₹ Optional)</label>
+            <input class="input" id="new-item-price-half" type="number" min="1" placeholder="e.g. 159" />
+          </div>
+          <div>
+            <label style="font-size:0.78rem;color:var(--text-muted);">Offer %</label>
+            <input class="input" id="new-item-offer" type="number" min="0" max="90" value="0" />
+          </div>
+          <div style="grid-column:1/-1;">
+            <label style="font-size:0.78rem;color:var(--text-muted);">Description</label>
+            <input class="input" id="new-item-desc" placeholder="Appetizing description..." />
+          </div>
+          <button class="btn btn-primary" type="submit" style="grid-column:1/-1;padding:12px;">+ Add Item to Live Menu</button>
+        </form>
+      </section>
+
+      <!-- Manage Existing Items with Instant Availability "86" Toggle -->
+      <section class="section-panel floating-panel" data-reveal>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0;font-size:1.3rem;">Live Menu Editor &amp; Instant "86" Stock Toggle</h2>
+            <div style="font-size:0.84rem;color:var(--text-muted);">Tap the <strong>86 Out of Stock</strong> button to immediately hide or gray-out an item across all customer QR menus.</div>
+          </div>
+          <input class="input" id="menu-search-box" placeholder="Search dish to edit..." style="max-width:260px;" />
+        </div>
+        <div class="menu-editor-grid" id="menu-editor-grid"></div>
+      </section>
+    </div>
+
+    <!-- ================= PAGE 3: GST & ACCOUNTING EXPORTS ================= -->
+    <div id="view-p3" class="mgr-view">
+      <section class="section-panel floating-panel" data-reveal>
+        <h2 style="margin:0 0 8px;font-size:1.3rem;">GST &amp; Accounting Reports (Excel .xls)</h2>
+        <p style="margin:0 0 16px;color:var(--text-muted);font-size:0.9rem;">
+          Download formatted, decorative Microsoft Excel (<code>.xls</code>) spreadsheets with Chilli Bistro branding, GST breakdowns, payment settlements, and master menu catalog.
+        </p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="/api/manager/export/accounting-xls" download>
+            📊 Export Accounting Ledger (.xls)
+          </a>
+          <a class="btn btn-accent" href="/api/manager/export/menu-xls" download>
+            🍽️ Export Master Menu (.xls)
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= PAGE 4: REVENUE & MONTHLY COMPARISON ================= -->
+    <div id="view-p4" class="mgr-view">
+      <section class="section-panel floating-panel" data-reveal>
+        <h2 style="margin:0 0 12px;font-size:1.3rem;">Revenue &amp; Category Performance Analysis</h2>
+        <div class="kpi-grid" style="margin-bottom:20px;">
+          <div class="kpi-card floating-panel">
+            <div style="font-size:0.8rem;color:var(--text-muted);">Total Revenue Made</div>
+            <div class="kpi-num" id="p4-total-revenue">₹0</div>
+          </div>
+          <div class="kpi-card floating-panel">
+            <div style="font-size:0.8rem;color:var(--text-muted);">Total Settled Orders</div>
+            <div class="kpi-num" id="p4-total-orders" style="color:#2ecc71;">0</div>
+          </div>
+          <div class="kpi-card floating-panel">
+            <div style="font-size:0.8rem;color:var(--text-muted);">Avg Order Value (AOV)</div>
+            <div class="kpi-num" id="p4-aov" style="color:#f09236;">₹0</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;">
+          <div style="padding:16px;border-radius:12px;background:rgba(0,0,0,0.28);border:1px solid rgba(255,255,255,0.12);">
+            <h4 style="margin:0 0 12px;color:#f09236;">Animated Category Sales Share</h4>
+            <div id="category-analysis-bars" style="display:grid;gap:10px;"></div>
+          </div>
+          <div style="padding:16px;border-radius:12px;background:rgba(0,0,0,0.28);border:1px solid rgba(255,255,255,0.12);">
+            <h4 style="margin:0 0 12px;color:#ff7675;">Animated Order Volume by Table</h4>
+            <div id="table-distribution-bars" style="display:grid;gap:10px;"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= PAGE 5: DAY 1 TO 30 GROSS & NET SALES ANALYSIS ================= -->
+    <div id="view-p5" class="mgr-view">
+      <section class="section-panel floating-panel" data-reveal>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+          <div>
+            <h2 style="margin:0;font-size:1.3rem;">Day 1 to Day 30 — Gross Sales &amp; Net Sales Analysis</h2>
+            <div style="font-size:0.84rem;color:var(--text-muted);">Animated 30-day revenue progression comparing Gross Sales, Net Sales, and GST collected.</div>
+          </div>
+          <span class="pill pill-accent">30-Day Live Analytics</span>
+        </div>
+
+        <div class="kpi-grid" style="margin-bottom:22px;">
+          <div class="kpi-card floating-panel">
+            <div style="font-size:0.8rem;color:var(--text-muted);">Gross Sales</div>
+            <div class="kpi-num" id="p5-gross-sales">₹0</div>
+          </div>
+          <div class="kpi-card floating-panel">
+            <div style="font-size:0.8rem;color:var(--text-muted);">Net Sales (Excl. GST)</div>
+            <div class="kpi-num" id="p5-net-sales" style="color:#2ecc71;">₹0</div>
+          </div>
+          <div class="kpi-card floating-panel">
+            <div style="font-size:0.8rem;color:var(--text-muted);">GST Collected</div>
+            <div class="kpi-num" id="p5-gst" style="color:#f09236;">₹0</div>
+          </div>
+          <div class="kpi-card floating-panel">
+            <div style="font-size:0.8rem;color:var(--text-muted);">Payment Mode</div>
+            <div class="kpi-num" id="p5-payment-split" style="color:#3498db;font-size:1.25rem;">100% Counter</div>
+          </div>
+        </div>
+
+        <!-- Animated 30-Day Chart -->
+        <div style="padding:18px;border-radius:14px;background:rgba(0,0,0,0.32);border:1px solid rgba(255,255,255,0.12);">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <div style="font-weight:700;font-size:0.95rem;">Daily Gross vs Net Sales (Day 1 – Day 30)</div>
+            <div style="display:flex;gap:14px;font-size:0.78rem;">
+              <span><span style="display:inline-block;width:10px;height:10px;background:#ff5252;border-radius:2px;margin-right:4px;"></span>Gross Sales</span>
+              <span><span style="display:inline-block;width:10px;height:10px;background:#2ecc71;border-radius:2px;margin-right:4px;"></span>Net Sales</span>
+            </div>
+          </div>
+          <div id="day30-chart-tooltip" style="min-height:22px;font-size:0.82rem;color:#fed7aa;margin-bottom:8px;font-weight:600;">
+            Hover or tap any day bar (1–30) to inspect Gross Sales, Net Sales &amp; GST.
+          </div>
+          <div id="day30-chart-bars" style="display:flex;align-items:flex-end;gap:4px;height:190px;padding-top:10px;border-bottom:1px solid rgba(255,255,255,0.18);overflow-x:auto;"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= PAGE 6: ADD COMBOS ================= -->
+    <div id="view-p6" class="mgr-view">
+      <section class="section-panel floating-panel" data-reveal>
+        <h2 style="margin:0 0 6px;font-size:1.3rem;">Add Combos</h2>
+        <div style="font-size:0.84rem;color:var(--text-muted);margin-bottom:16px;">Create meal combos that appear directly under the <strong>Combos</strong> section on the Customer menu.</div>
+        <form id="add-combo-form" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));gap:12px;">
+          <div>
+            <label style="font-size:0.78rem;color:var(--text-muted);">Combo Name *</label>
+            <input class="input" id="combo-name" required placeholder="e.g. Paneer Butter Masala + 2 Naan" />
+          </div>
+          <div>
+            <label style="font-size:0.78rem;color:var(--text-muted);">Diet Type</label>
+            <select class="select" id="combo-veg">
+              <option value="true">Vegetarian</option>
+              <option value="false">Non-Vegetarian</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:0.78rem;color:var(--text-muted);">Combo Price (₹) *</label>
+            <input class="input" type="number" min="1" id="combo-price" required placeholder="299" />
+          </div>
+          <div>
+            <label style="font-size:0.78rem;color:var(--text-muted);">Discount % (Optional)</label>
+            <input class="input" type="number" min="0" max="90" id="combo-offer" value="0" />
+          </div>
+          <div>
+            <label style="font-size:0.78rem;color:var(--text-muted);">Badge Tag (Optional)</label>
+            <input class="input" id="combo-tag" placeholder="e.g. Best Seller, Value Combo" />
+          </div>
+          <div style="grid-column:1 / -1;">
+            <label style="font-size:0.78rem;color:var(--text-muted);">Included Items / Description *</label>
+            <input class="input" id="combo-desc" required placeholder="e.g. Served with 2 Butter Naan, Dal Makhni & Mint Chutney" />
+          </div>
+          <div style="grid-column:1 / -1;">
+            <button class="btn btn-primary" type="submit" style="min-width:180px;">🍱 + Add Combo</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="section-panel floating-panel" data-reveal>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0;font-size:1.3rem;">Listed Combos</h2>
+            <div style="font-size:0.84rem;color:var(--text-muted);">All active combos visible in the Customer Combos section.</div>
+          </div>
+          <span class="pill pill-accent" id="combos-count-pill">0 Combos</span>
+        </div>
+        <div class="menu-editor-grid" id="combos-editor-grid"></div>
+      </section>
+    </div>
+    </div><!-- /#manager-workspace -->
+  </div>
+
+  <!-- PRINT VOUCHER MODAL (Meets exact specification: Cafe header, GSTIN, Metadata, Table, Totals) -->
+  <div class="modal-backdrop" id="print-modal">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;max-width:500px;">
+      <div id="print-voucher-area" class="bill-receipt-paper">
+        <div style="text-align:center;border-bottom:1px dashed #333;padding-bottom:10px;margin-bottom:10px;">
+          <h2 style="margin:0;font-size:1.3rem;letter-spacing:1px;">CHILLI BISTRO</h2>
+          <div style="font-size:0.8rem;color:#444;">Fresh Flavors, Spiced Perfection</div>
+          <div style="font-size:0.75rem;color:#555;margin-top:4px;">SCO 42, Sector 14, Main Market, City Hub</div>
+          <div style="font-size:0.75rem;color:#555;">GSTIN: 02DKYPA4606M1ZY | Ph: 7018100687</div>
+        </div>
+
+        <div style="font-size:0.78rem;display:flex;justify-content:space-between;border-bottom:1px dashed #333;padding-bottom:8px;margin-bottom:8px;">
+          <div>
+            <div><strong>VOUCHER:</strong> <span id="bill-voucher-no">INV-2026-001</span></div>
+            <div><strong>TABLE:</strong> <span id="bill-table-no">Table 4</span></div>
+            <div><strong>GUEST:</strong> <span id="bill-cust-name">Rajesh Kumar</span></div>
+          </div>
+          <div style="text-align:right;">
+            <div><strong>DATE:</strong> <span id="bill-date">27/11/2026</span></div>
+            <div><strong>TIME:</strong> <span id="bill-time">07:45 PM</span></div>
+            <div><strong>MODE:</strong> <span id="bill-pay-mode">Counter</span></div>
+          </div>
+        </div>
+
+        <table style="width:100%;border-collapse:collapse;font-size:0.8rem;margin-bottom:10px;">
+          <thead>
+            <tr style="border-bottom:1px solid #333;text-align:left;">
+              <th style="padding:4px 0;">Item Description</th>
+              <th style="padding:4px 0;text-align:center;">Qty</th>
+              <th style="padding:4px 0;text-align:right;">Rate</th>
+              <th style="padding:4px 0;text-align:right;">Total</th>
+            </tr>
+          </thead>
+          <tbody id="bill-items-body"></tbody>
+        </table>
+
+        <div style="border-top:1px dashed #333;padding-top:8px;font-size:0.82rem;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
+            <span>Subtotal:</span>
+            <span id="bill-subtotal">₹0</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:3px;">
+            <span>GST (5%):</span>
+            <span id="bill-gst">₹0</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:1.05rem;font-weight:bold;border-top:1px solid #222;padding-top:6px;margin-top:4px;">
+            <span>GRAND TOTAL:</span>
+            <span id="bill-grand-total">₹0</span>
+          </div>
+        </div>
+
+        <div style="text-align:center;border-top:1px dashed #333;padding-top:10px;margin-top:12px;font-size:0.75rem;">
+          <div>Thank you for dining at Chilli Bistro!</div>
+          <div style="margin-top:3px;">*** Have a Flavorful Day ***</div>
+        </div>
+      </div>
+
+      <div class="no-print" style="display:flex;gap:10px;">
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Print Bill / Voucher</button>
+        <button class="btn" onclick="document.getElementById('print-modal').classList.remove('open')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/shared/effects.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var menu = [];
+      var tables = [];
+      var orders = [];
+      var settings = { gstPercent: 5, happyHourDiscount: 0, happyHourActive: false };
+      var lastMenuSnap = '';
+      var lastTablesSnap = '';
+      var lastOrdersSnap = '';
+
+      // Tab Switcher (re-triggers analytics animations on Page 4 & 5)
+      var tabs = document.querySelectorAll('.mgr-nav-tab');
+      tabs.forEach(function (t) {
+        t.onclick = function () {
+          tabs.forEach(function (tab) { tab.classList.remove('active'); });
+          document.querySelectorAll('.mgr-view').forEach(function (v) { v.classList.remove('active'); });
+          t.classList.add('active');
+          var targetId = t.getAttribute('data-tab');
+          var view = document.getElementById(targetId);
+          if (view) view.classList.add('active');
+          if (targetId === 'view-p4' || targetId === 'view-p5') {
+            renderAnalytics();
+          }
+        };
+      });
+
+      function loadData() {
+        Promise.all([
+          fetch('/api/menu').then(function (r) { return r.json(); }),
+          fetch('/api/orders').then(function (r) { return r.json(); })
+        ]).then(function (res) {
+          var nextMenu = res[0].menu || [];
+          var nextTables = res[0].tables || [];
+          var nextOrders = res[1].orders || [];
+          var mSnap = JSON.stringify(nextMenu);
+          var tSnap = JSON.stringify(nextTables);
+          var oSnap = JSON.stringify(nextOrders);
+
+          if (mSnap === lastMenuSnap && tSnap === lastTablesSnap && oSnap === lastOrdersSnap) {
+            return;
+          }
+
+          var menuChanged = mSnap !== lastMenuSnap;
+          var tablesChanged = tSnap !== lastTablesSnap;
+
+          lastMenuSnap = mSnap;
+          lastTablesSnap = tSnap;
+          lastOrdersSnap = oSnap;
+
+          menu = nextMenu;
+          tables = nextTables;
+          settings = res[0].settings || settings;
+          orders = nextOrders;
+
+          renderKPIs();
+          renderTableBoard();
+          renderOrdersList();
+          renderAnalytics();
+          if (menuChanged) {
+            renderMenuEditor();
+            renderCombosList();
+          }
+        });
+      }
+
+      function renderAll() {
+        renderKPIs();
+        renderTableBoard();
+        renderOrdersList();
+        renderMenuEditor();
+        renderCombosList();
+        renderAnalytics();
+      }
+
+      function renderKPIs() {
+        var activeCount = 0;
+        var receivedCount = 0;
+        var grossSales = 0;
+
+        orders.forEach(function (o) {
+          grossSales += Number(o.totalAmount) || 0;
+          if (o.status === 'received') receivedCount++;
+          else activeCount++;
+        });
+
+        document.getElementById('kpi-active-orders').textContent = activeCount;
+        document.getElementById('kpi-received-orders').textContent = receivedCount;
+        document.getElementById('kpi-menu-count').textContent = menu.length;
+        document.getElementById('kpi-gross-revenue').textContent = '₹' + grossSales;
+      }
+
+      function renderTableBoard() {
+        var board = document.getElementById('table-board');
+        board.innerHTML = '';
+
+        var latestByTable = {};
+        for (var i = 0; i < orders.length; i++) {
+          var t = String(orders[i].tableNumber);
+          if (!latestByTable[t]) latestByTable[t] = orders[i];
+        }
+
+        tables.forEach(function (tNum) {
+          var ord = latestByTable[String(tNum)];
+          var tile = document.createElement('div');
+          var stateClass = ord ? 'state-' + ord.status : '';
+          tile.className = 'table-tile ' + stateClass;
+
+          var badge = '<span class="pill">Table Idle</span>';
+          var detail = '<div style="font-size:0.8rem;color:var(--text-muted);">No active order</div>';
+
+          if (ord) {
+            if (ord.status === 'ordered') badge = '<span class="pill pill-red">ORDERED</span>';
+            else if (ord.status === 'preparing') badge = '<span class="pill" style="color:#3498db;border-color:#3498db;">PREPARING</span>';
+            else if (ord.status === 'ready') badge = '<span class="pill pill-veg">READY</span>';
+            else if (ord.status === 'received') badge = '<span class="pill pill-veg">SERVED / RECEIVED</span>';
+
+            detail =
+              '<div style="font-size:0.84rem;font-weight:700;">' + escapeHtml(ord.customerName) + '</div>' +
+              '<div style="font-size:0.78rem;color:var(--text-muted);">' + escapeHtml(ord.id) + ' &bull; ₹' + ord.totalAmount + '</div>';
+          }
+
+          tile.innerHTML =
+            '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+              '<strong>Table ' + tNum + '</strong>' +
+              badge +
+            '</div>' +
+            detail;
+
+          board.appendChild(tile);
+        });
+      }
+
+      function renderOrdersList() {
+        var list = document.getElementById('orders-list');
+        list.innerHTML = '';
+
+        if (orders.length === 0) {
+          list.innerHTML = '<div style="color:var(--text-muted);padding:14px;">No customer orders placed yet.</div>';
+          return;
+        }
+
+        orders.forEach(function (o) {
+          var row = document.createElement('div');
+          row.className = 'order-row';
+
+          var statusBadge = o.status === 'received' ? '<span class="pill pill-veg">RECEIVED BY TABLE</span>'
+                          : o.status === 'ordered' ? '<span class="pill pill-red">ORDERED</span>'
+                          : '<span class="pill" style="border-color:#3498db;color:#3498db;">' + o.status.toUpperCase() + '</span>';
+
+          var itemsSummary = (o.items || []).map(function (it) {
+            return it.qty + 'x ' + it.name + (it.portion === 'half' ? ' (Half)' : '') + (it.note ? ' [Note: ' + it.note + ']' : '');
+          }).join(', ');
+
+          var timeStr = new Date(o.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+          row.innerHTML =
+            '<div style="flex:1;min-width:260px;">' +
+              '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">' +
+                '<strong style="font-size:1.15rem;color:#ff5252;">Table No. ' + escapeHtml(o.tableNumber) + '</strong>' +
+                statusBadge +
+                '<span style="font-size:0.8rem;color:var(--text-muted);">' + escapeHtml(o.voucherNumber || o.id) + ' &bull; ' + timeStr + '</span>' +
+              '</div>' +
+              '<div style="margin-top:6px;font-size:0.88rem;">' +
+                '<strong>' + escapeHtml(o.customerName) + '</strong> &bull; ' + escapeHtml(o.contactNumber) + ' &bull; Pay: <strong>' + escapeHtml(o.paymentMode || 'Counter') + '</strong>' +
+              '</div>' +
+              '<div style="margin-top:4px;font-size:0.84rem;color:var(--text-muted);">' + escapeHtml(itemsSummary) + '</div>' +
+            '</div>' +
+            '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">' +
+              '<div style="font-size:1.25rem;font-weight:800;color:#ff7675;">₹' + o.totalAmount + '</div>' +
+              '<div style="display:flex;gap:6px;">' +
+                '<button class="btn btn-accent" style="padding:6px 12px;font-size:0.82rem;" data-bill-id="' + escapeAttr(o.id) + '">🖨️ View Bill</button>' +
+                (o.status !== 'received'
+                  ? '<button class="btn btn-success" style="padding:6px 12px;font-size:0.82rem;" data-mark-received="' + escapeAttr(o.id) + '">✓ Mark Received</button>'
+                  : '<span style="font-size:0.8rem;color:#2ecc71;">Delivered</span>') +
+              '</div>' +
+            '</div>';
+
+          list.appendChild(row);
+        });
+
+        // Bill Print Triggers
+        var billBtns = list.querySelectorAll('[data-bill-id]');
+        for (var i = 0; i < billBtns.length; i++) {
+          billBtns[i].onclick = function () {
+            var id = this.getAttribute('data-bill-id');
+            var ord = orders.find(function (o) { return o.id === id; });
+            if (ord) showBillReceipt(ord);
+          };
+        }
+
+        // Mark Received Triggers
+        var rxBtns = list.querySelectorAll('[data-mark-received]');
+        for (var j = 0; j < rxBtns.length; j++) {
+          rxBtns[j].onclick = function () {
+            var id = this.getAttribute('data-mark-received');
+            fetch('/api/orders/' + encodeURIComponent(id) + '/status', {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ status: 'received' })
+            }).then(function () {
+              if (window.CafeEffects) window.CafeEffects.showToast('Order marked as received at Table');
+            });
+          };
+        }
+      }
+
+      function showBillReceipt(o) {
+        document.getElementById('bill-voucher-no').textContent = o.voucherNumber || o.id;
+        document.getElementById('bill-table-no').textContent = 'Table ' + o.tableNumber;
+        document.getElementById('bill-cust-name').textContent = o.customerName;
+        document.getElementById('bill-date').textContent = new Date(o.createdAt).toLocaleDateString();
+        document.getElementById('bill-time').textContent = new Date(o.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        document.getElementById('bill-pay-mode').textContent = o.paymentMode || 'Counter';
+
+        var tbody = document.getElementById('bill-items-body');
+        tbody.innerHTML = '';
+        (o.items || []).forEach(function (it) {
+          var tr = document.createElement('tr');
+          var total = it.unitPrice * it.qty;
+          tr.innerHTML =
+            '<td style="padding:3px 0;">' + escapeHtml(it.name) + (it.portion === 'half' ? ' (H)' : '') + '</td>' +
+            '<td style="padding:3px 0;text-align:center;">' + it.qty + '</td>' +
+            '<td style="padding:3px 0;text-align:right;">' + it.unitPrice + '</td>' +
+            '<td style="padding:3px 0;text-align:right;">' + total + '</td>';
+          tbody.appendChild(tr);
+        });
+
+        document.getElementById('bill-subtotal').textContent = '₹' + (o.subtotal || o.totalAmount);
+        document.getElementById('bill-gst').textContent = '₹' + (o.gstAmount || 0);
+        document.getElementById('bill-grand-total').textContent = '₹' + o.totalAmount;
+
+        document.getElementById('print-modal').classList.add('open');
+      }
+
+      function renderCombosList() {
+        var grid = document.getElementById('combos-editor-grid');
+        var countPill = document.getElementById('combos-count-pill');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        var combos = menu.filter(function (it) {
+          return it.category === 'Combos' || it.subCategory === 'Combos';
+        });
+        if (countPill) countPill.textContent = combos.length + ' Combos';
+
+        if (combos.length === 0) {
+          grid.innerHTML = '<div style="color:var(--text-muted);padding:12px;">No combos listed yet. Use the form above to add one!</div>';
+          return;
+        }
+
+        combos.forEach(function (item) {
+          var card = document.createElement('div');
+          card.className = 'edit-card';
+          card.innerHTML =
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+              '<div style="display:flex;align-items:center;gap:6px;">' +
+                '<span class="diet-indicator ' + (item.isVeg ? 'veg' : 'nonveg') + '"></span>' +
+                '<span class="pill">' + (item.isVeg ? 'Veg Combo' : 'Non-Veg Combo') + '</span>' +
+              '</div>' +
+              '<button class="btn ' + (item.available ? 'btn-success' : 'btn-danger') + '" style="padding:4px 10px;font-size:0.75rem;" data-combo-86="' + escapeAttr(item.id) + '">' +
+                (item.available ? '✓ In Stock' : '❌ 86 Out of Stock') +
+              '</button>' +
+            '</div>' +
+            '<div style="font-weight:800;font-size:1.05rem;">' + escapeHtml(item.name) + '</div>' +
+            '<div style="font-size:0.82rem;color:var(--text-muted);">' + escapeHtml(item.description || 'Chef special combo') + '</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">' +
+              '<div style="font-size:1.05rem;font-weight:800;color:#2ecc71;">₹' + escapeHtml(item.price) +
+                (item.offerPercent > 0 ? ' <span class="pill pill-red" style="font-size:0.72rem;margin-left:6px;">' + item.offerPercent + '% OFF</span>' : '') +
+              '</div>' +
+              '<button class="btn btn-danger" style="padding:5px 10px;font-size:0.75rem;" data-combo-del="' + escapeAttr(item.id) + '">🗑️ Delete</button>' +
+            '</div>';
+          grid.appendChild(card);
+
+          card.querySelector('[data-combo-86]').onclick = function () {
+            fetch('/api/manager/items/' + item.id + '/toggle-availability', { method: 'POST' })
+              .then(function () { if (window.CafeEffects) window.CafeEffects.showToast('Updated combo availability'); });
+          };
+          card.querySelector('[data-combo-del]').onclick = function () {
+            if (!confirm('Delete combo "' + item.name + '"?')) return;
+            fetch('/api/manager/items/' + item.id, { method: 'DELETE' })
+              .then(function () { if (window.CafeEffects) window.CafeEffects.showToast('Deleted combo'); });
+          };
+        });
+      }
+
+      function renderMenuEditor() {
+        var grid = document.getElementById('menu-editor-grid');
+        grid.innerHTML = '';
+        var query = (document.getElementById('menu-search-box').value || '').toLowerCase();
+
+        var filtered = menu.filter(function (it) {
+          return !query || it.name.toLowerCase().indexOf(query) > -1 || it.category.toLowerCase().indexOf(query) > -1;
+        });
+
+        filtered.slice(0, 40).forEach(function (item) {
+          var card = document.createElement('div');
+          card.className = 'edit-card';
+          card.innerHTML =
+            '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+              '<div style="display:flex;align-items:center;gap:6px;">' +
+                '<span class="diet-indicator ' + (item.isVeg ? 'veg' : 'nonveg') + '"></span>' +
+                '<span class="pill">' + escapeHtml(item.category) + '</span>' +
+              '</div>' +
+              '<button class="btn ' + (item.available ? 'btn-success' : 'btn-danger') + '" style="padding:4px 10px;font-size:0.75rem;" data-toggle-86="' + escapeAttr(item.id) + '">' +
+                (item.available ? '✓ In Stock' : '❌ 86 Out of Stock') +
+              '</button>' +
+            '</div>' +
+            '<div><label style="font-size:0.75rem;color:var(--text-muted);">Dish Title</label><input class="input" data-f="name" value="' + escapeAttr(item.name) + '" /></div>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
+              '<div><label style="font-size:0.75rem;color:var(--text-muted);">Price (₹)</label><input class="input" type="number" min="1" data-f="price" value="' + escapeAttr(item.price) + '" /></div>' +
+              '<div><label style="font-size:0.75rem;color:var(--text-muted);">Half Price (₹)</label><input class="input" type="number" min="0" data-f="priceHalf" value="' + escapeAttr(item.priceHalf || '') + '" /></div>' +
+            '</div>' +
+            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">' +
+              '<div><label style="font-size:0.75rem;color:var(--text-muted);">Offer %</label><input class="input" type="number" min="0" max="90" data-f="offerPercent" value="' + escapeAttr(item.offerPercent || 0) + '" /></div>' +
+              '<div><label style="font-size:0.75rem;color:var(--text-muted);">Tag Label</label><input class="input" data-f="tag" value="' + escapeAttr(item.tag || '') + '" placeholder="e.g. Special" /></div>' +
+            '</div>' +
+            '<div style="display:flex;gap:8px;justify-content:space-between;margin-top:6px;">' +
+              '<button class="btn btn-primary" style="flex:1;" data-save-item="' + escapeAttr(item.id) + '">Save Changes</button>' +
+              '<button class="btn btn-danger" data-del-item="' + escapeAttr(item.id) + '">Delete</button>' +
+            '</div>';
+
+          // 86 toggle
+          card.querySelector('[data-toggle-86]').onclick = function () {
+            fetch('/api/manager/items/' + encodeURIComponent(item.id) + '/toggle-availability', { method: 'POST' })
+              .then(function () {
+                if (window.CafeEffects) window.CafeEffects.showToast('Toggled stock availability for ' + item.name);
+              });
+          };
+
+          // Save item
+          card.querySelector('[data-save-item]').onclick = function () {
+            var payload = {
+              name: card.querySelector('[data-f="name"]').value.trim(),
+              price: Number(card.querySelector('[data-f="price"]').value) || 0,
+              priceHalf: card.querySelector('[data-f="priceHalf"]').value ? Number(card.querySelector('[data-f="priceHalf"]').value) : null,
+              offerPercent: Number(card.querySelector('[data-f="offerPercent"]').value) || 0,
+              tag: card.querySelector('[data-f="tag"]').value.trim()
+            };
+            fetch('/api/manager/items/' + encodeURIComponent(item.id), {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            }).then(function () {
+              if (window.CafeEffects) window.CafeEffects.showToast('Updated ' + payload.name);
+            });
+          };
+
+          // Delete item
+          card.querySelector('[data-del-item]').onclick = function () {
+            if (confirm('Delete ' + item.name + ' from menu?')) {
+              fetch('/api/manager/items/' + encodeURIComponent(item.id), { method: 'DELETE' });
+            }
+          };
+
+          grid.appendChild(card);
+        });
+      }
+
+      document.getElementById('menu-search-box').oninput = renderMenuEditor;
+
+      function animateNumber(el, target, prefix) {
+        if (!el) return;
+        var start = 0;
+        var duration = 650;
+        var startTime = null;
+        function step(ts) {
+          if (!startTime) startTime = ts;
+          var p = Math.min((ts - startTime) / duration, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = (prefix || '') + Math.round(start + (target - start) * eased);
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function renderAnalytics() {
+        var totalRev = 0;
+        var totalGst = 0;
+        var orderCount = orders.length;
+        var tableCounts = {};
+        var catTotals = {};
+        var dayStats = {};
+
+        for (var d = 1; d <= 30; d++) {
+          dayStats[d] = { gross: 0, net: 0, gst: 0, count: 0 };
+        }
+
+        orders.forEach(function (o) {
+          var gross = Number(o.totalAmount) || 0;
+          var gst = Number(o.gstAmount) || 0;
+          var net = gross - gst;
+          totalRev += gross;
+          totalGst += gst;
+
+          var t = String(o.tableNumber);
+          tableCounts[t] = (tableCounts[t] || 0) + 1;
+
+          var dayNum = new Date(o.createdAt || Date.now()).getDate();
+          if (dayNum < 1) dayNum = 1;
+          if (dayNum > 30) dayNum = 30;
+          dayStats[dayNum].gross += gross;
+          dayStats[dayNum].net += net;
+          dayStats[dayNum].gst += gst;
+          dayStats[dayNum].count += 1;
+
+          (o.items || []).forEach(function (it) {
+            var m = menu.find(function (x) { return x.id === it.id; });
+            var cat = m ? m.category : 'Specials';
+            catTotals[cat] = (catTotals[cat] || 0) + (Number(it.unitPrice) || 0) * (Number(it.qty) || 1);
+          });
+        });
+
+        var aov = orderCount > 0 ? Math.round(totalRev / orderCount) : 0;
+        var netSales = totalRev - totalGst;
+
+        // Page 4 Animated Metrics
+        animateNumber(document.getElementById('p4-total-revenue'), totalRev, '₹');
+        animateNumber(document.getElementById('p4-total-orders'), orderCount, '');
+        animateNumber(document.getElementById('p4-aov'), aov, '₹');
+
+        // Page 5 Animated Metrics
+        animateNumber(document.getElementById('p5-gross-sales'), totalRev, '₹');
+        animateNumber(document.getElementById('p5-net-sales'), netSales, '₹');
+        animateNumber(document.getElementById('p5-gst'), totalGst, '₹');
+
+        // Page 4: Animated Category Sales Bars
+        var catDiv = document.getElementById('category-analysis-bars');
+        catDiv.innerHTML = '';
+        var catKeys = Object.keys(catTotals);
+        var maxCat = Math.max.apply(null, catKeys.map(function (k) { return catTotals[k]; }).concat([1]));
+        if (catKeys.length === 0) {
+          catDiv.innerHTML = '<div style="color:var(--text-muted);font-size:0.84rem;">Place an order to see live animated category breakdown.</div>';
+        } else {
+          catKeys.forEach(function (k) {
+            var pct = Math.round((catTotals[k] / maxCat) * 100);
+            var row = document.createElement('div');
+            row.style.cssText = 'display:flex;align-items:center;gap:10px;font-size:0.82rem;';
+            row.innerHTML =
+              '<span style="width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(k) + '</span>' +
+              '<div style="flex:1;background:rgba(255,255,255,0.1);border-radius:6px;height:12px;overflow:hidden;">' +
+                '<div class="anim-bar" data-target-w="' + pct + '%" style="background:linear-gradient(90deg,#f09236,#ff5252);height:100%;width:0%;transition:width 0.8s cubic-bezier(0.22,1,0.36,1);"></div>' +
+              '</div>' +
+              '<span style="width:58px;text-align:right;font-weight:700;">₹' + catTotals[k] + '</span>';
+            catDiv.appendChild(row);
+          });
+        }
+
+        // Page 4: Animated Table Distribution Bars
+        var distDiv = document.getElementById('table-distribution-bars');
+        distDiv.innerHTML = '';
+        tables.forEach(function (t) {
+          var c = tableCounts[String(t)] || 0;
+          var pct = Math.min(100, c * 20);
+          var row = document.createElement('div');
+          row.style.cssText = 'display:flex;align-items:center;gap:10px;font-size:0.82rem;';
+          row.innerHTML =
+            '<span style="width:68px;">Table ' + t + ':</span>' +
+            '<div style="flex:1;background:rgba(255,255,255,0.1);border-radius:6px;height:12px;overflow:hidden;">' +
+              '<div class="anim-bar" data-target-w="' + pct + '%" style="background:#ff5252;height:100%;width:0%;transition:width 0.8s cubic-bezier(0.22,1,0.36,1);"></div>' +
+            '</div>' +
+            '<span style="width:52px;text-align:right;">' + c + ' orders</span>';
+          distDiv.appendChild(row);
+        });
+
+        // Page 5: Animated Day 1 to Day 30 Gross vs Net Sales Chart
+        var chartWrap = document.getElementById('day30-chart-bars');
+        var tooltip = document.getElementById('day30-chart-tooltip');
+        chartWrap.innerHTML = '';
+        var maxDayGross = 100;
+        for (var m = 1; m <= 30; m++) {
+          if (dayStats[m].gross > maxDayGross) maxDayGross = dayStats[m].gross;
+        }
+
+        for (var day = 1; day <= 30; day++) {
+          (function (dNum) {
+            var st = dayStats[dNum];
+            var gH = st.gross > 0 ? Math.max(8, Math.round((st.gross / maxDayGross) * 145)) : 4;
+            var nH = st.net > 0 ? Math.max(6, Math.round((st.net / maxDayGross) * 145)) : 3;
+
+            var col = document.createElement('div');
+            col.style.cssText = 'flex:1;min-width:18px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;';
+            col.innerHTML =
+              '<div style="display:flex;align-items:flex-end;gap:2px;height:150px;">' +
+                '<div class="anim-vbar" data-target-h="' + gH + 'px" style="width:7px;height:0px;background:#ff5252;border-radius:3px 3px 0 0;transition:height 0.75s cubic-bezier(0.22,1,0.36,1) ' + (dNum * 15) + 'ms;"></div>' +
+                '<div class="anim-vbar" data-target-h="' + nH + 'px" style="width:7px;height:0px;background:#2ecc71;border-radius:3px 3px 0 0;transition:height 0.75s cubic-bezier(0.22,1,0.36,1) ' + (dNum * 15 + 60) + 'ms;"></div>' +
+              '</div>' +
+              '<span style="font-size:0.65rem;color:var(--text-muted);">' + dNum + '</span>';
+
+            col.onmouseenter = col.onclick = function () {
+              tooltip.textContent = 'Day ' + dNum + ': Gross ₹' + st.gross + ' | Net ₹' + st.net + ' | GST ₹' + st.gst + ' (' + st.count + ' orders)';
+            };
+            chartWrap.appendChild(col);
+          })(day);
+        }
+
+        requestAnimationFrame(function () {
+          setTimeout(function () {
+            document.querySelectorAll('.anim-bar').forEach(function (b) {
+              b.style.width = b.getAttribute('data-target-w');
+            });
+            document.querySelectorAll('.anim-vbar').forEach(function (vb) {
+              vb.style.height = vb.getAttribute('data-target-h');
+            });
+          }, 40);
+        });
+      }
+
+      // Add item form
+      document.getElementById('add-item-form').onsubmit = function (e) {
+        e.preventDefault();
+        var payload = {
+          name: document.getElementById('new-item-name').value.trim(),
+          category: document.getElementById('new-item-cat').value.trim(),
+          isVeg: document.getElementById('new-item-diet').value === 'true',
+          price: Number(document.getElementById('new-item-price').value) || 0,
+          priceHalf: document.getElementById('new-item-price-half').value ? Number(document.getElementById('new-item-price-half').value) : null,
+          offerPercent: Number(document.getElementById('new-item-offer').value) || 0,
+          description: document.getElementById('new-item-desc').value.trim()
+        };
+
+        fetch('/api/manager/items', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function () {
+          document.getElementById('add-item-form').reset();
+          if (window.CafeEffects) window.CafeEffects.showToast('Added ' + payload.name + ' to menu');
+        });
+      };
+
+      // Add New Combo (Page 6)
+      document.getElementById('add-combo-form').onsubmit = function (e) {
+        e.preventDefault();
+        var payload = {
+          name: document.getElementById('combo-name').value.trim(),
+          category: 'Combos',
+          subCategory: 'Combos',
+          isVeg: document.getElementById('combo-veg').value === 'true',
+          price: Number(document.getElementById('combo-price').value),
+          offerPercent: Number(document.getElementById('combo-offer').value) || 0,
+          tag: document.getElementById('combo-tag').value.trim(),
+          description: document.getElementById('combo-desc').value.trim()
+        };
+        fetch('/api/manager/items', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function () {
+          document.getElementById('add-combo-form').reset();
+          if (window.CafeEffects) window.CafeEffects.showToast('🍱 Added combo: ' + payload.name);
+        });
+      };
+
+      // CSV Import — drag & drop + animated UI
+      (function () {
+        var dropZone = document.getElementById('csv-drop-zone');
+        var fileInput = document.getElementById('csv-file-input');
+        var fileNameEl = document.getElementById('csv-file-name');
+        var dropTitle = document.getElementById('csv-drop-title');
+        var dropSub = document.getElementById('csv-drop-sub');
+        var resultEl = document.getElementById('csv-import-result');
+
+        function setFile(file) {
+          if (!file || !file.name.endsWith('.csv')) {
+            if (window.CafeEffects) window.CafeEffects.showToast('Please select a valid .csv file');
+            return;
+          }
+          fileNameEl.textContent = '📄 ' + file.name + ' (' + (file.size / 1024).toFixed(1) + ' KB)';
+          fileNameEl.style.display = 'block';
+          dropTitle.textContent = 'File ready to import';
+          dropZone.classList.add('has-file');
+          dropZone.classList.remove('drag-over');
+          resultEl.textContent = '';
+        }
+
+        fileInput.onchange = function () {
+          if (fileInput.files && fileInput.files[0]) setFile(fileInput.files[0]);
+        };
+
+        dropZone.addEventListener('dragover', function (e) {
+          e.preventDefault();
+          dropZone.classList.add('drag-over');
+          dropTitle.textContent = 'Drop it!';
+        });
+        dropZone.addEventListener('dragleave', function () {
+          dropZone.classList.remove('drag-over');
+          dropTitle.textContent = fileInput.files && fileInput.files[0] ? 'File ready to import' : 'Drag & Drop your CSV here';
+        });
+        dropZone.addEventListener('drop', function (e) {
+          e.preventDefault();
+          var files = e.dataTransfer.files;
+          if (files && files[0]) {
+            setFile(files[0]);
+            // Mirror to hidden input so upload btn can read it
+            try {
+              var dt = new DataTransfer();
+              dt.items.add(files[0]);
+              fileInput.files = dt.files;
+            } catch (ex) {}
+          }
+        });
+
+        document.getElementById('import-csv-btn').onclick = function () {
+          if (!fileInput.files || fileInput.files.length === 0) {
+            if (window.CafeEffects) window.CafeEffects.showToast('Please select a CSV file first');
+            return;
+          }
+          var file = fileInput.files[0];
+          var progressWrap = document.getElementById('csv-progress-wrap');
+          var progressBar = document.getElementById('csv-progress-bar');
+          var progressLabel = document.getElementById('csv-progress-label');
+          var progressPct = document.getElementById('csv-progress-pct');
+
+          progressWrap.style.display = 'block';
+          progressLabel.textContent = 'Reading file...';
+          progressBar.style.width = '20%';
+          progressPct.textContent = '20%';
+
+          var reader = new FileReader();
+          reader.onload = function (e) {
+            progressLabel.textContent = 'Uploading to server...';
+            progressBar.style.width = '55%';
+            progressPct.textContent = '55%';
+
+            fetch('/api/manager/menu/import-csv', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ csvText: e.target.result, mode: 'merge' })
+            })
+              .then(function (r) { return r.json(); })
+              .then(function (data) {
+                progressBar.style.width = '100%';
+                progressPct.textContent = '100%';
+                progressLabel.textContent = 'Done!';
+                setTimeout(function () {
+                  progressWrap.style.display = 'none';
+                  progressBar.style.width = '0%';
+                }, 2000);
+
+                if (data.ok) {
+                  resultEl.innerHTML = '<span style="color:#2ecc71;">✅ Added <strong>' + data.importedCount + '</strong> new items. Menu now has <strong>' + data.totalItems + '</strong> total items.</span>';
+                  fileInput.value = '';
+                  fileNameEl.style.display = 'none';
+                  dropTitle.textContent = 'Drag & Drop your CSV here';
+                  dropZone.classList.remove('has-file');
+                  if (window.CafeEffects) window.CafeEffects.showToast('✅ Added ' + data.importedCount + ' new items to menu!');
+                } else {
+                  resultEl.innerHTML = '<span style="color:#ff5252;">❌ ' + (data.error || 'Import failed') + '</span>';
+                }
+              })
+              .catch(function () {
+                progressWrap.style.display = 'none';
+                resultEl.innerHTML = '<span style="color:#ff5252;">❌ Network error. Try again.</span>';
+              });
+          };
+          reader.readAsText(file);
+        };
+
+        // Undo Last CSV Import
+        document.getElementById('undo-csv-btn').onclick = function () {
+          if (!confirm('Undo the changes made by your last CSV import?')) return;
+          fetch('/api/manager/menu/undo-csv', { method: 'POST' })
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+              if (data.ok) {
+                resultEl.innerHTML = '<span style="color:#f09236;">↩️ Reverted last CSV import. Menu now has <strong>' + data.totalItems + '</strong> items.</span>';
+                if (window.CafeEffects) window.CafeEffects.showToast('↩️ Undid last CSV import!');
+              } else {
+                resultEl.innerHTML = '<span style="color:#ff5252;">⚠️ ' + (data.error || 'Nothing to undo') + '</span>';
+              }
+            });
+        };
+
+        // Reset Menu to Original Chilli Bistro Catalog
+        document.getElementById('reset-original-menu-btn').onclick = function () {
+          if (!confirm('Reset the entire menu back to the original 366-item Chilli Bistro menu?')) return;
+          fetch('/api/manager/menu/reset-original', { method: 'POST' })
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+              if (data.ok) {
+                resultEl.innerHTML = '<span style="color:#2ecc71;">🔄 Menu reset to original (' + data.totalItems + ' items).</span>';
+                if (window.CafeEffects) window.CafeEffects.showToast('🔄 Menu reset to Original!');
+              } else {
+                resultEl.innerHTML = '<span style="color:#ff5252;">❌ ' + (data.error || 'Reset failed') + '</span>';
+              }
+            });
+        };
+      })();
+
+      function connectSSE() {
+        if (!('EventSource' in window)) return;
+        var es = new EventSource('/api/events');
+        es.addEventListener('menu_updated', function (ev) {
+          var data = JSON.parse(ev.data);
+          menu = data.menu || [];
+          renderAll();
+        });
+        es.addEventListener('new_order', function (ev) {
+          var data = JSON.parse(ev.data);
+          if (data.order) {
+            orders.unshift(data.order);
+            renderAll();
+            if (window.CafeEffects) window.CafeEffects.showToast('New order placed for Table ' + data.order.tableNumber);
+          }
+        });
+        es.addEventListener('order_updated', function (ev) {
+          var data = JSON.parse(ev.data);
+          if (data.order) {
+            var idx = orders.findIndex(function (o) { return o.id === data.order.id; });
+            if (idx > -1) orders[idx] = data.order;
+            renderAll();
+          }
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, function (s) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s];
+        });
+      }
+      function escapeAttr(str) {
+        return escapeHtml(str);
+      }
+
+      var managerStarted = false;
+      function unlockManagerDashboard() {
+        document.getElementById('manager-login-gate').style.display = 'none';
+        document.getElementById('manager-workspace').classList.add('visible');
+        document.getElementById('mgr-logout-btn').style.display = 'inline-flex';
+        if (!managerStarted) {
+          managerStarted = true;
+          loadData();
+          connectSSE();
+          setInterval(loadData, 3000);
+        }
+      }
+
+      document.getElementById('toggle-pass-btn').onclick = function () {
+        var inp = document.getElementById('mgr-login-password');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      };
+
+      document.getElementById('mgr-logout-btn').onclick = function () {
+        sessionStorage.removeItem('cb_manager_auth');
+        document.getElementById('manager-workspace').classList.remove('visible');
+        document.getElementById('manager-login-gate').style.display = 'flex';
+        document.getElementById('mgr-logout-btn').style.display = 'none';
+        document.getElementById('mgr-login-password').value = '';
+      };
+
+      document.getElementById('manager-login-form').onsubmit = function (e) {
+        e.preventDefault();
+        var errBox = document.getElementById('mgr-login-error');
+        var btn = document.getElementById('mgr-login-submit');
+        errBox.style.display = 'none';
+        btn.disabled = true;
+
+        var loginId = document.getElementById('mgr-login-id').value.trim();
+        var password = document.getElementById('mgr-login-password').value;
+
+        fetch('/api/manager/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ loginId: loginId, password: password })
+        })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+          .then(function (res) {
+            btn.disabled = false;
+            if (res.ok && res.data.ok) {
+              sessionStorage.setItem('cb_manager_auth', '1');
+              unlockManagerDashboard();
+            } else {
+              errBox.textContent = (res.data && res.data.error) || 'Invalid Login ID or Password.';
+              errBox.style.display = 'block';
+            }
+          })
+          .catch(function () {
+            btn.disabled = false;
+            errBox.textContent = 'Unable to reach server. Please try again.';
+            errBox.style.display = 'block';
+          });
+      };
+
+      if (sessionStorage.getItem('cb_manager_auth') === '1') {
+        unlockManagerDashboard();
+      }
+    })();
+  </script>
+</body>
+</html>

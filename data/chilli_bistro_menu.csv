@@ -1,0 +1,367 @@
+ID,Name,Category,SubCategory,IsVeg,Price,HalfPrice,OfferPercent,Available,Description
+CB-001,Kadhai Chicken,Main Course,Main Course Non-Veg,NON-VEG,529,349,0,YES,Tender chicken cooked with bell peppers in spicy freshly ground kadhai masala.
+CB-002,Butter Chicken,Main Course,Main Course Non-Veg,NON-VEG,529,349,0,YES,Smoked tandoori chicken simmered in rich creamy tomato and butter makhani gravy.
+CB-003,Dhaniya Chicken,Main Course,Main Course Non-Veg,NON-VEG,529,349,0,YES,Chicken cooked in a fragrant fresh coriander and aromatic spice gravy.
+CB-004,Chicken Achaari,Main Course,Main Course Non-Veg,NON-VEG,529,349,0,YES,Tangy and spicy chicken tempered with authentic pickling spices.
+CB-005,Chicken Masala,Main Course,Main Course Non-Veg,NON-VEG,529,349,0,YES,Classic Indian style chicken curry slow cooked with roasted onion and spices.
+CB-006,Tawa Chicken,Main Course,Main Course Non-Veg,NON-VEG,529,349,0,YES,Pan-seared marinated chicken tossed on hot griddle with thick masala.
+CB-007,Chicken Handi,Main Course,Main Course Non-Veg,NON-VEG,529,349,0,YES,Traditional earthen pot handi cooked chicken in velvety rich gravy.
+CB-008,Chicken Roganjosh,Main Course,Main Course Non-Veg,NON-VEG,529,349,0,YES,Kashmiri style aromatic chicken infused with ratan jot and fennel.
+CB-009,Fish Curry,Main Course,Main Course Non-Veg,NON-VEG,539,,0,YES,Fresh tender fish fillets cooked in mustard and tangy coastal spiced curry.
+CB-010,Homestyle Chicken,Main Course,Main Course Non-Veg,NON-VEG,549,359,0,YES,Comforting desi homestyle chicken curry cooked with wholesome spices.
+CB-011,Rara Chicken,Main Course,Main Course Non-Veg,NON-VEG,549,359,0,YES,Succulent chicken pieces cooked with seasoned chicken keema gravy.
+CB-012,Murg Lababdar,Main Course,Main Course Non-Veg,NON-VEG,549,359,0,YES,Mughlai style creamy chicken in rich onion tomato gravy with grated cheese.
+CB-013,Chicken Kali Mirch,Main Course,Main Course Non-Veg,NON-VEG,549,359,0,YES,Rich white gravy chicken seasoned generously with crushed black peppercorns.
+CB-014,Chicken Kohlapuri,Main Course,Main Course Non-Veg,NON-VEG,549,359,0,YES,Fiery Kolhapuri spiced red curry with roasted coconut and dry red chilies.
+CB-015,Chicken Do Pyaaza,Main Course,Main Course Non-Veg,NON-VEG,549,359,0,YES,"Chicken cooked with double the onions in caramelized, spiced gravy."
+CB-016,Chicken Peri Peri,Main Course,Main Course Non-Veg,NON-VEG,589,369,0,YES,Fusion grilled chicken simmered with spicy African bird's eye peri peri sauce.
+CB-017,Cream Chicken,Main Course,Main Course Non-Veg,NON-VEG,589,369,0,YES,"Mild, luxurious chicken preparation cooked in fresh heavy cream and mild herbs."
+CB-018,CB Special Pahadi Chicken,Main Course,Main Course Non-Veg,NON-VEG,589,379,0,YES,Signature mountain-herb spiced chicken with fresh mint and cilantro essence.
+CB-019,Mutton Curry,Main Course,Main Course Non-Veg,NON-VEG,589,,0,YES,Tender braised goat mutton simmered gently in rich spiced gravy.
+CB-020,Mutton Rara,Main Course,Main Course Non-Veg,NON-VEG,599,,0,YES,Juicy mutton pieces stewed with spiced minced mutton keema.
+CB-021,Mutton Roganjosh,Main Course,Main Course Non-Veg,NON-VEG,599,,0,YES,Authentic royal Kashmiri mutton cooked with fragrant spices and saffron.
+CB-022,Onion Salad,Salads & Chaats,Salads,VEG,69,,0,YES,Crisp sliced red onions served with green chili and lemon wedges.
+CB-023,Green Salad,Salads & Chaats,Salads,VEG,79,,0,YES,"Fresh garden salad of sliced cucumber, tomatoes, carrots, and onions."
+CB-024,Cucumber Salad,Salads & Chaats,Salads,VEG,79,,0,YES,Chilled cucumber slices sprinkled with chaat masala and lemon.
+CB-025,Aloo Chana Chaat,Salads & Chaats,Chaats,VEG,89,,0,YES,"Boiled chickpeas and potatoes tossed with tamarind, mint, and spices."
+CB-026,Peanut Masala,Salads & Chaats,Chaats,VEG,89,,0,YES,"Crunchy roasted peanuts tossed with diced onions, tomatoes, and lime juice."
+CB-027,Corn Chaat,Salads & Chaats,Chaats,VEG,99,,0,YES,"Sweet golden corn kernels tossed with butter, lemon, and tangy spices."
+CB-028,Salted Peanuts,Salads & Chaats,Snacks,VEG,99,,0,YES,Freshly salted golden crisp peanuts.
+CB-029,Peanut Corn Chaat,Salads & Chaats,Chaats,VEG,109,,0,YES,Medley of roasted peanuts and sweet corn with chaat dressing.
+CB-030,CB Special Peanut Corn Paneer Chaat,Salads & Chaats,Chaats,VEG,139,,0,YES,"House signature chaat with soft paneer cubes, roasted peanuts, and sweet corn."
+CB-031,Plain Curd,Raitas,Raita,VEG,59,,0,YES,Fresh chilled whipped artisanal yogurt.
+CB-032,Boondi Raita,Raitas,Raita,VEG,79,,0,YES,Crisp spiced chickpea pearls in seasoned yogurt.
+CB-033,Mix Raita,Raitas,Raita,VEG,79,,0,YES,Yogurt tossed with finely chopped garden vegetables and roasted cumin.
+CB-034,Tomato Raita,Raitas,Raita,VEG,79,,0,YES,Fresh diced tomatoes folded into seasoned chilled curd.
+CB-035,Cucumber Raita,Raitas,Raita,VEG,79,,0,YES,Grated refreshing cucumber with roasted jeera powder.
+CB-036,Onion Raita,Raitas,Raita,VEG,79,,0,YES,Finely diced crunchy onions mixed with spiced curd.
+CB-037,Pineapple Raita,Raitas,Raita,VEG,129,,0,YES,Sweet and tangy diced pineapple in chilled sweet spiced yogurt.
+CB-038,Veg. Burger (Without Cheese),Continental,Burgers,VEG,79,,0,YES,"Crispy seasoned vegetable patty, fresh lettuce, and tomato slices in toasted bun."
+CB-039,Veg. Burger (With Cheese),Continental,Burgers,VEG,99,,0,YES,Crispy vegetable patty topped with melted cheese slice and house sauce.
+CB-040,Chicken Burger (Without Cheese),Continental,Burgers,NON-VEG,89,,0,YES,"Golden spiced chicken patty with crisp onions, lettuce, and mayo."
+CB-041,Chicken Burger (With Cheese),Continental,Burgers,NON-VEG,109,,0,YES,Juicy chicken patty layered with melted cheese slice and smoky dressing.
+CB-042,Paneer Burger (Without Cheese),Continental,Burgers,VEG,129,,0,YES,Grilled marinated paneer steak with crisp fresh veggies and spicy mayo.
+CB-043,Paneer Burger (With Cheese),Continental,Burgers,VEG,149,,0,YES,Grilled paneer steak topped with double melted cheese slice.
+CB-044,CB Special Veg Burger,Continental,Burgers,VEG,149,,0,YES,"Special double-decker vegetable patty loaded with cheese, secret CB sauce, and gherkins."
+CB-045,CB Special Non Veg Burger,Continental,Burgers,NON-VEG,169,,0,YES,"Signature crispy chicken patty with fried egg, melted cheese, and tangy CB sauce."
+CB-046,Penne Alfredo (White Sauce),Continental,Pastas,VEG,239,,0,YES,Penne tossed in silky parmesan cream sauce with garlic and fresh herbs.
+CB-047,Penne Arrabbiata (Red Sauce),Continental,Pastas,VEG,239,,0,YES,Penne tossed in spicy Italian tomato concasse with basil and chili flakes.
+CB-048,Makhani Pasta,Continental,Pastas,VEG,259,,0,YES,Desi fusion penne tossed in rich buttery makhani sauce with kasturi methi.
+CB-049,Penne Rossa (Mix Sauce),Continental,Pastas,VEG,259,,0,YES,Creamy blend of Alfredo white sauce and zesty Arrabbiata red sauce.
+CB-050,Pesto Pasta,Continental,Pastas,VEG,279,,0,YES,Penne tossed with fresh basil pine nut pesto and extra virgin olive oil.
+CB-051,Achaari Pasta,Continental,Pastas,VEG,279,,0,YES,Tangy and bold Indian pickling spice infused penne pasta.
+CB-052,Veggie Loaded Pasta,Continental,Pastas,VEG,289,,0,YES,"Loaded with bell peppers, sweet corn, broccoli, olives, and mushrooms."
+CB-053,Tandoori Pasta,Continental,Pastas,VEG,289,,0,YES,Pasta tossed in smoky tandoori sauce with charred onions and capsicum.
+CB-054,Chicken Loaded Pasta,Continental,Pastas,NON-VEG,299,,0,YES,Penne loaded with grilled shredded chicken in creamy rich cheese sauce.
+CB-055,Aloo Tikki Wrap,Continental,Wraps,VEG,109,,0,YES,Crispy spiced aloo patty rolled in warm tortilla with mint mayo and onions.
+CB-056,Italian Veg Wrap,Continental,Wraps,VEG,119,,0,YES,"Sauteed Italian herbs, bell peppers, and cheese sauce rolled in flatbread."
+CB-057,Italian Non Veg Wrap,Continental,Wraps,NON-VEG,139,,0,YES,"Herb grilled chicken, crunchy lettuce, and Italian garlic aioli wrap."
+CB-058,Chilli Paneer Wrap,Continental,Wraps,VEG,149,,0,YES,Spicy Indo-Chinese chilli paneer cubes with crunchy peppers wrapped tight.
+CB-059,Cheese Corn Paneer Wrap,Continental,Wraps,VEG,159,,0,YES,"Melted cheese, sweet corn, and diced paneer with creamy herb dressing."
+CB-060,Mushroom Chilli Wrap,Continental,Wraps,VEG,159,,0,YES,Garlic butter tossed mushrooms with green chillies and melted cheese.
+CB-061,Mexican Wrap,Continental,Wraps,VEG,159,,0,YES,"Refried beans, salsa, sweet corn, jalapenos, and melted nacho cheese."
+CB-062,Chicken Creamy Wrap,Continental,Wraps,NON-VEG,169,,0,YES,Tender chicken tikka chunks folded in velvety malai sauce and crunchy greens.
+CB-063,Chilli Chicken Wrap,Continental,Wraps,NON-VEG,169,,0,YES,Wok-tossed hot garlic chilli chicken rolled in fresh soft wrap.
+CB-064,Spicy Jalapeno Wrap,Continental,Wraps,VEG,169,,0,YES,"Pickled spicy jalapenos, cheese blend, and spiced vegetables wrap."
+CB-065,Tawa Roti,Tandoor Se,Breads,VEG,12,,0,YES,Whole wheat homestyle flatbread prepared on tawa.
+CB-066,Butter Tawa Roti,Tandoor Se,Breads,VEG,16,,0,YES,Hot tawa roti brushed with fresh dairy butter.
+CB-067,Tandoori Roti,Tandoor Se,Breads,VEG,16,,0,YES,Crisp whole wheat flatbread baked in clay tandoor oven.
+CB-068,Butter Tandoori Roti,Tandoor Se,Breads,VEG,22,,0,YES,Clay oven tandoori roti topped with melted salted butter.
+CB-069,Missi Roti,Tandoor Se,Breads,VEG,32,,0,YES,Spiced gram flour and wheat bread flavored with ajwain and kasuri methi.
+CB-070,Naan,Tandoor Se,Breads,VEG,35,,0,YES,Soft and fluffy refined flour leavened flatbread baked in tandoor.
+CB-071,Butter Naan,Tandoor Se,Breads,VEG,40,,0,YES,Clay oven naan lavishly coated with melted golden butter.
+CB-072,Garlic Naan,Tandoor Se,Breads,VEG,45,,0,YES,Tandoori naan topped with chopped roasted garlic and fresh coriander.
+CB-073,Garlic Butter Naan,Tandoor Se,Breads,VEG,50,,0,YES,Garlic naan brushed generously with warm melted butter.
+CB-074,Tandoori Parantha,Tandoor Se,Breads,VEG,50,,0,YES,Flaky layered whole wheat parantha roasted crisp in tandoor.
+CB-075,Chilli Garlic Naan,Tandoor Se,Breads,VEG,55,,0,YES,Naan spiced with fresh green chillies and roasted garlic bits.
+CB-076,Mirchi Parantha,Tandoor Se,Breads,VEG,55,,0,YES,Flaky parantha rolled with crushed red and green chillies.
+CB-077,Lachha Parantha,Tandoor Se,Breads,VEG,55,,0,YES,Multi-layered flaky buttery whole wheat parantha baked in clay tandoor.
+CB-078,Chilli Cheese Naan,Tandoor Se,Breads,VEG,60,,0,YES,Stuffed with melted cheese and fresh chopped green chillies.
+CB-079,Amritsari Kulcha,Tandoor Se,Breads,VEG,65,,0,YES,Authentic Amritsari kulcha stuffed with spiced potatoes and baked crisp.
+CB-080,Cheese Naan,Tandoor Se,Breads,VEG,99,,0,YES,Clay oven naan generously stuffed with molten mozzarella and cheddar.
+CB-081,Butter Cheese Naan,Tandoor Se,Breads,VEG,105,,0,YES,Cheese stuffed naan topped with golden butter glaze.
+CB-082,Cheese Garlic Naan,Tandoor Se,Breads,VEG,115,,0,YES,Cheesy stuffed naan loaded with roasted garlic aroma.
+CB-083,Bread Basket,Tandoor Se,Breads,VEG,130,,0,YES,1 Tandoori Roti + 1 Missi Roti + 1 Butter Naan + 1 Garlic Naan.
+CB-084,Tandoori Aloo Parantha,Tandoor Se,Paranthas,VEG,55,,0,YES,Whole wheat bread stuffed with seasoned mashed potatoes cooked in tandoor.
+CB-085,Tandoori Pyaaz Parantha,Tandoor Se,Paranthas,VEG,55,,0,YES,Tandoor baked parantha stuffed with spicy diced onions and herbs.
+CB-086,Tandoori Gobi Parantha,Tandoor Se,Paranthas,VEG,65,,0,YES,Grated spiced cauliflower stuffed tandoori parantha.
+CB-087,Tandoori Paneer Parantha,Tandoor Se,Paranthas,VEG,75,,0,YES,Crumbled spiced paneer stuffed parantha roasted crisp in tandoor.
+CB-088,Tandoori Mix Parantha,Tandoor Se,Paranthas,VEG,85,,0,YES,"Medley of potato, onion, paneer, and gobi stuffed inside tandoori parantha."
+CB-089,Tawa Aloo Parantha,Tandoor Se,Paranthas,VEG,50,,0,YES,Griddle shallow-fried spiced aloo stuffed flatbread with butter.
+CB-090,Tawa Pyaaz Parantha,Tandoor Se,Paranthas,VEG,50,,0,YES,Griddle fried crispy parantha stuffed with seasoned onions.
+CB-091,Tawa Mix Parantha,Tandoor Se,Paranthas,VEG,60,,0,YES,Delicious mix vegetable stuffed parantha fried golden on tawa.
+CB-092,Zingy Parcel,Continental,Bits & Bites,VEG,79,,0,YES,Golden baked pastry parcel filled with spicy paneer and zingy seasoning.
+CB-093,Calzone Pocket,Continental,Bits & Bites,VEG,99,,0,YES,Folded Italian pizza pocket oozing with cheese and pizza sauce.
+CB-094,Paneer Parcel,Continental,Bits & Bites,VEG,99,,0,YES,Savory baked parcel filled with herb marinated cottage cheese.
+CB-095,Cheese Corn Nuggets,Continental,Bits & Bites,VEG,119,,0,YES,Crispy golden nuggets filled with molten cheese and sweet corn.
+CB-096,Veggie Pops,Continental,Bits & Bites,VEG,119,,0,YES,Crunchy bite-sized vegetable poppers served with dip.
+CB-097,Chicken Pops,Continental,Bits & Bites,NON-VEG,129,,0,YES,Crispy fried seasoned chicken popcorn bites.
+CB-098,Fish Pops,Continental,Bits & Bites,NON-VEG,129,,0,YES,Golden battered fish nugget pops with tartar sauce.
+CB-099,Chicken Nuggets,Continental,Bits & Bites,NON-VEG,139,,0,YES,Crispy crumbed seasoned tender chicken nuggets.
+CB-100,Salted Fries,Continental,Fries,VEG,89,,0,YES,Classic golden french fries sprinkled with sea salt.
+CB-101,Peri Peri Fries,Continental,Fries,VEG,99,,0,YES,Crispy fries dusted with fiery African peri peri seasoning.
+CB-102,Masala Fries,Continental,Fries,VEG,129,,0,YES,Golden fries tossed in aromatic tangy Indian chaat masala.
+CB-103,Cheesy Fries,Continental,Fries,VEG,139,,0,YES,Hot french fries drenched in rich velvety melted cheese sauce.
+CB-104,Tandoori Fries,Continental,Fries,VEG,149,,0,YES,Crisp fries drizzled with smoky tandoori sauce and herbs.
+CB-105,Plain Maggi,Continental,Maggi,VEG,39,,0,YES,Classic 2-minute nostalgia noodles cooked with tastemaker.
+CB-106,Masala Maggi,Continental,Maggi,VEG,49,,0,YES,Maggi cooked with extra roasted spices and herbs.
+CB-107,Veg. Maggi,Continental,Maggi,VEG,59,,0,YES,"Maggi tossed with fresh green peas, carrots, onions, and tomatoes."
+CB-108,Corn & Cheese Maggi,Continental,Maggi,VEG,69,,0,YES,Cheesy Maggi loaded with sweet corn and melted cheese layer.
+CB-109,Tadka Maggi,Continental,Maggi,VEG,69,,0,YES,"Maggi tempered with desi garlic, cumin, and dry red chili tadka."
+CB-110,Paneer Maggi,Continental,Maggi,VEG,89,,0,YES,Maggi noodles cooked with tender spiced paneer cubes and veggies.
+CB-111,Vegetable Sandwich,Continental,Sandwiches,VEG,89,,0,YES,"Fresh sliced cucumber, tomato, and potato sandwich with green chutney."
+CB-112,Coleslaw Sandwich,Continental,Sandwiches,VEG,89,,0,YES,Creamy chilled shredded cabbage and carrot sandwich.
+CB-113,Chutney Cheese Sandwich,Continental,Sandwiches,VEG,99,,0,YES,Spicy mint-coriander chutney paired with thick melted cheese layer.
+CB-114,Crispy Paneer Sandwich,Continental,Sandwiches,VEG,109,,0,YES,Golden crumbed paneer steak with spicy mayo in toasted bread.
+CB-115,Grilled Chicken Sandwich,Continental,Sandwiches,NON-VEG,139,,0,YES,"Tender grilled shredded chicken, herbs, and cheese in grilled bread."
+CB-116,Jeera Aloo,Main Course,Main Course Veg,VEG,199,,0,YES,"Diced potatoes tossed with roasted cumin seeds, turmeric, and fresh cilantro."
+CB-117,Rajma Masala,Main Course,Main Course Veg,VEG,229,,0,YES,Classic Punjabi kidney beans slow-simmered in rich onion-tomato gravy.
+CB-118,Chana Masala,Main Course,Main Course Veg,VEG,239,,0,YES,Tender white chickpeas cooked in aromatic spicy and tangy gravy.
+CB-119,Mix Veg.,Main Course,Main Course Veg,VEG,249,,0,YES,Medley of seasonal vegetables cooked in a spiced homestyle gravy.
+CB-120,Kadhai Paneer,Main Course,Main Course Veg,VEG,259,,0,YES,"Paneer cubes tossed with crisp bell peppers, whole coriander, and red chilies."
+CB-121,Palak Paneer,Main Course,Main Course Veg,VEG,259,,0,YES,Soft cottage cheese cubes in silky garlic-tempered spinach gravy.
+CB-122,Matar Paneer,Main Course,Main Course Veg,VEG,259,,0,YES,Sweet green peas and paneer cubes cooked in homestyle gravy.
+CB-123,Mushroom Masala,Main Course,Main Course Veg,VEG,259,,0,YES,Button mushrooms simmered in thick spicy onion-tomato gravy.
+CB-124,Matar Mushroom,Main Course,Main Course Veg,VEG,259,,0,YES,Fresh mushrooms and tender green peas cooked with traditional spices.
+CB-125,Soya Chaap Masala,Main Course,Main Course Veg,VEG,259,,0,YES,Tender soya chaap chunks cooked in flavorful rich masala gravy.
+CB-126,Cheese Tomato,Main Course,Main Course Veg,VEG,259,,0,YES,"Paneer cubes simmered in a luscious, tangy tomato gravy with butter."
+CB-127,Veg. Jalfrezi,Main Course,Main Course Veg,VEG,259,,0,YES,Stir-fried vegetables and paneer tossed with sweet and tangy spices.
+CB-128,Shahi Paneer,Main Course,Main Course Veg,VEG,269,,0,YES,Royal Mughlai paneer cooked in aromatic cashew and saffron cream gravy.
+CB-129,Paneer Do Pyaaza,Main Course,Main Course Veg,VEG,269,,0,YES,Paneer cubes tossed with double the onions in a rich caramelized gravy.
+CB-130,Paneer Bhurji,Main Course,Main Course Veg,VEG,269,,0,YES,"Crumbled cottage cheese sauteed with onions, tomatoes, and green chilies."
+CB-131,Malai Kofta,Main Course,Main Course Veg,VEG,269,,0,YES,Melt-in-mouth cottage cheese dumplings in velvety sweet-savory gravy.
+CB-132,Paneer Lababdar,Main Course,Main Course Veg,VEG,269,,0,YES,Soft paneer in rich tomato-cashew gravy topped with grated cheese.
+CB-133,Paneer Patiala,Main Course,Main Course Veg,VEG,269,,0,YES,Punjabi royal stuffed paneer rolls cooked in vibrant dual gravy.
+CB-134,Paneer Roganjosh,Main Course,Main Course Veg,VEG,279,,0,YES,Kashmiri spiced vegetarian delicacy with succulent paneer cubes.
+CB-135,Paneer Pasanda,Main Course,Main Course Veg,VEG,279,,0,YES,"Stuffed paneer sandwiches gently simmered in a rich, creamy sauce."
+CB-136,Paneer Butter Masala,Main Course,Main Course Veg,VEG,289,,0,YES,"Tender paneer simmered in a velvety, rich tomato butter gravy."
+CB-137,Nargisi Kofta,Main Course,Main Course Veg,VEG,289,,0,YES,"Handcrafted stuffed kofta balls in a fragrant, golden Mughlai curry."
+CB-138,Paneer Achaari,Main Course,Main Course Veg,VEG,289,,0,YES,"Cottage cheese cooked in a bold, tangy pickling spice gravy."
+CB-139,Peri Peri Paneer,Main Course,Main Course Veg,VEG,299,,0,YES,Fusion grilled paneer cubes in fiery peri peri sauce with peppers.
+CB-140,Yellow Dal Tadka,Main Course,Dals,VEG,219,,0,YES,"Yellow toor lentil tempered with cumin, garlic, and ghee."
+CB-141,Dal Bukhara,Main Course,Dals,VEG,229,,0,YES,"Slow-cooked black lentils simmered with tomatoes, cream, and butter."
+CB-142,Dal Tadka Handi,Main Course,Dals,VEG,229,,0,YES,Clay-pot cooked lentils with a smoky double tadka of spices.
+CB-143,Dal Makhni,Main Course,Dals,VEG,249,,0,YES,Signature 24-hour slow simmered black lentils loaded with white butter and cream.
+CB-144,"Margherita Pizza (Medium 9"")",Continental,Pizzas,VEG,229,,0,YES,Mozzarella cheese with handmade classic Italian pizza sauce.
+CB-145,"Margherita Pizza (Large 12"")",Continental,Pizzas,VEG,329,,0,YES,Mozzarella cheese with handmade classic Italian pizza sauce.
+CB-146,"Veggie Delicious Pizza (Medium 9"")",Continental,Pizzas,VEG,299,,0,YES,"Tomato, capsicum, onion, and bell peppers on mozzarella base."
+CB-147,"Veggie Delicious Pizza (Large 12"")",Continental,Pizzas,VEG,419,,0,YES,"Tomato, capsicum, onion, and bell peppers on mozzarella base."
+CB-148,"Farm Ville Pizza (Medium 9"")",Continental,Pizzas,VEG,299,,0,YES,"Mushroom, capsicum, onion, and red paprika."
+CB-149,"Farm Ville Pizza (Large 12"")",Continental,Pizzas,VEG,419,,0,YES,"Mushroom, capsicum, onion, and red paprika."
+CB-150,"English Retreat Pizza (Medium 9"")",Continental,Pizzas,VEG,299,,0,YES,"Paneer, capsicum, olives, tomato, and red paprika."
+CB-151,"English Retreat Pizza (Large 12"")",Continental,Pizzas,VEG,419,,0,YES,"Paneer, capsicum, olives, tomato, and red paprika."
+CB-152,"Veg Heaven Pizza (Medium 9"")",Continental,Pizzas,VEG,319,,0,YES,"Paneer, corn, black olives, and bell pepper."
+CB-153,"Veg Heaven Pizza (Large 12"")",Continental,Pizzas,VEG,419,,0,YES,"Paneer, corn, black olives, and bell pepper."
+CB-154,"Achaari Pizza (Medium 9"")",Continental,Pizzas,VEG,329,,0,YES,"Achari gravy, onion, paneer, and capsicum."
+CB-155,"Achaari Pizza (Large 12"")",Continental,Pizzas,VEG,439,,0,YES,"Achari gravy, onion, paneer, and capsicum."
+CB-156,"Makhani Do Pyaaza Pizza (Medium 9"")",Continental,Pizzas,VEG,329,,0,YES,"Makhani gravy, onion, paneer, and capsicum."
+CB-157,"Makhani Do Pyaaza Pizza (Large 12"")",Continental,Pizzas,VEG,439,,0,YES,"Makhani gravy, onion, paneer, and capsicum."
+CB-158,"CB Special Veg. Pizza (Medium 9"")",Continental,Pizzas,VEG,339,,0,YES,"Tomato, olives, capsicum, baby corn, jalapenos, and mushroom."
+CB-159,"CB Special Veg. Pizza (Large 12"")",Continental,Pizzas,VEG,449,,0,YES,"Tomato, olives, capsicum, baby corn, jalapenos, and mushroom."
+CB-160,"BBQ Chicken Classic Pizza (Medium 9"")",Continental,Pizzas,NON-VEG,329,,0,YES,"BBQ sauce, chicken salami, onions, and black olives."
+CB-161,"BBQ Chicken Classic Pizza (Large 12"")",Continental,Pizzas,NON-VEG,429,,0,YES,"BBQ sauce, chicken salami, onions, and black olives."
+CB-162,"Butter Chicken Pizza (Medium 9"")",Continental,Pizzas,NON-VEG,349,,0,YES,"Shredded chicken in butter chicken sauce, onions, tomatoes with fresh cream."
+CB-163,"Butter Chicken Pizza (Large 12"")",Continental,Pizzas,NON-VEG,449,,0,YES,"Shredded chicken in butter chicken sauce, onions, tomatoes with fresh cream."
+CB-164,"Peri Peri Chicken Pizza (Medium 9"")",Continental,Pizzas,NON-VEG,359,,0,YES,"Peri peri sauce, grilled peri peri chicken, onions, capsicum, olives."
+CB-165,"Peri Peri Chicken Pizza (Large 12"")",Continental,Pizzas,NON-VEG,459,,0,YES,"Peri peri sauce, grilled peri peri chicken, onions, capsicum, olives."
+CB-166,"Hot Garlic Chicken Pizza (Medium 9"")",Continental,Pizzas,NON-VEG,379,,0,YES,"Spicy garlic sauce, hot garlic chicken, capsicum, mushrooms, jalapenos."
+CB-167,"Hot Garlic Chicken Pizza (Large 12"")",Continental,Pizzas,NON-VEG,479,,0,YES,"Spicy garlic sauce, hot garlic chicken, capsicum, mushrooms, jalapenos."
+CB-168,"CB Special Hawaiian Pizza (Medium 9"")",Continental,Pizzas,NON-VEG,499,,0,YES,"Capsicum, corn, olives, onions, and chicken salami."
+CB-169,"CB Special Hawaiian Pizza (Large 12"")",Continental,Pizzas,NON-VEG,599,,0,YES,"Capsicum, corn, olives, onions, and chicken salami."
+CB-170,Plain Garlic Bread,Continental,Garlic Breads,VEG,89,,0,YES,Freshly baked bread toasted with herb garlic butter.
+CB-171,Cheese Garlic Bread,Continental,Garlic Breads,VEG,99,,0,YES,Toasted garlic bread smothered with melted mozzarella cheese.
+CB-172,Cheese Corn Garlic Bread,Continental,Garlic Breads,VEG,119,,0,YES,Melted cheese and sweet corn on crusty garlic bread.
+CB-173,Corn & Paneer Garlic Bread,Continental,Garlic Breads,VEG,159,,0,YES,"Seasoned paneer cubes, sweet corn, and mozzarella cheese."
+CB-174,Chicken Garlic Bread,Continental,Garlic Breads,NON-VEG,179,,0,YES,Herb chicken chunks with melted cheese on toasted garlic bread.
+CB-175,Masala Omelette,Snacks & Combos,Snacks,NON-VEG,89,,0,YES,"Whisked eggs folded with onions, tomatoes, green chillies, and toast."
+CB-176,Bread Omelette,Snacks & Combos,Snacks,NON-VEG,99,,0,YES,Classic spiced egg omelette wrapped around toasted sandwich bread.
+CB-177,Poori Bhaji,Snacks & Combos,Combos,VEG,99,,0,YES,Fluffy deep fried pooris served with spicy aloo rasedar bhaji.
+CB-178,Pav Bhaji,Snacks & Combos,Combos,VEG,99,,0,YES,Buttery mashed vegetable curry served with toasted pav buns.
+CB-179,Plain Chole Bhature,Snacks & Combos,Combos,VEG,99,,0,YES,Two golden bhatures served with spiced pindi chole and pickles.
+CB-180,Egg Bhurji,Snacks & Combos,Snacks,NON-VEG,109,,0,YES,"Spicy scrambled eggs cooked with onions, tomatoes, and cilantro."
+CB-181,Aloo Pakora,Snacks & Combos,Snacks,VEG,79,,0,YES,Potato fritters fried crisp in seasoned gram flour batter.
+CB-182,Pyaaz Pakora,Snacks & Combos,Snacks,VEG,89,,0,YES,Crispy shredded onion bhajiyas seasoned with ajwain and green chilies.
+CB-183,Paneer Pakora,Snacks & Combos,Snacks,VEG,159,,0,YES,Succulent paneer slices dipped in spiced besan and fried golden.
+CB-184,Mix Pakora,Snacks & Combos,Snacks,VEG,149,,0,YES,"Assortment of aloo, pyaaz, gobi, and paneer fritters."
+CB-185,Paneer Chole Bhature,Snacks & Combos,Combos,VEG,119,,0,YES,Paneer-stuffed bhatures served with hot spiced Amritsari chole.
+CB-186,Chai + Bread Pakora,Snacks & Combos,Combos,VEG,59,,0,YES,Hot cup of aromatic tea served with stuffed crispy bread pakora.
+CB-187,Rajma + Rice,Snacks & Combos,Combos,VEG,109,,0,YES,Comfort bowl of Punjabi rajma masala with fragrant steamed rice.
+CB-188,Chole + Rice,Snacks & Combos,Combos,VEG,109,,0,YES,Spiced Amritsari chole served over basmati rice.
+CB-189,Chicken Curry + Rice,Snacks & Combos,Combos,NON-VEG,119,,0,YES,Homestyle chicken curry served with steamed basmati rice.
+CB-190,Veg. Pulao + Plain Curd,Snacks & Combos,Combos,VEG,119,,0,YES,Aromatic vegetable basmati pulao accompanied by fresh chilled curd.
+CB-191,Chole Bhature + Chai,Snacks & Combos,Combos,VEG,119,,0,YES,Chole bhature plate served with a steaming hot cup of special tea.
+CB-192,Kadhai Paneer + Roti,Snacks & Combos,Combos,VEG,119,,0,YES,Spicy kadhai paneer served with fresh butter rotis.
+CB-193,Dal Fry + Tandoori Roti,Snacks & Combos,Combos,VEG,119,,0,YES,Yellow dal tadka served with hot clay oven tandoori rotis.
+CB-194,Masala Chaap + Naan,Snacks & Combos,Combos,VEG,129,,0,YES,Juicy soya chaap in rich masala paired with hot butter naan.
+CB-195,Veg Manchurian + Fried Rice,Snacks & Combos,Combos,VEG,149,,0,YES,Vegetable manchurian gravy bowl with wok-tossed fried rice.
+CB-196,Italian Veg Wrap + Cold Drink,Snacks & Combos,Combos,VEG,149,,0,YES,Cheesy Italian veg wrap served with chilled refreshing soda.
+CB-197,Veg Burger + Cold Coffee,Snacks & Combos,Combos,VEG,159,,0,YES,Crisp veg burger served with chilled creamy cold coffee.
+CB-198,Crispy Paneer Sandwich + Chocolate Shake,Snacks & Combos,Combos,VEG,199,,0,YES,Paneer steak sandwich paired with rich thick chocolate milkshake.
+CB-199,Gulab Jamun (2 Pcs),Desserts,Desserts,VEG,59,,0,YES,Hot melt-in-mouth milk dumplings soaked in cardamom sugar syrup.
+CB-200,Vanilla Ice Cream,Desserts,Desserts,VEG,89,,0,YES,Double scoop rich vanilla bean ice cream.
+CB-201,Choco Lava Cake,Desserts,Desserts,VEG,89,,0,YES,Warm chocolate sponge cake with molten chocolate center.
+CB-202,Hot Gulab Jamun,Desserts,Desserts,VEG,89,,0,YES,Steaming hot desi ghee gulab jamuns.
+CB-203,Hot Gulab Jamun with Ice Cream,Desserts,Desserts,VEG,109,,0,YES,Warm gulab jamuns served alongside chilled vanilla ice cream.
+CB-204,Gajar Ka Halwa,Desserts,Desserts,VEG,109,,0,YES,"Rich winter delicacy made with slow cooked red carrots, khoya, and dry fruits."
+CB-205,Veg. Seekh Kebab,Tandoor Se,Starters Veg,VEG,239,,0,YES,Minced vegetables and spices skewered and charred in clay oven.
+CB-206,Tandoori Lemon Chaap,Tandoor Se,Starters Veg,VEG,239,,0,YES,Soya chaap marinated in zesty lemon juice and tandoori spices.
+CB-207,Hara Bhara Kebab,Tandoor Se,Starters Veg,VEG,239,,0,YES,Crisp shallow fried spinach and green pea patties with spices.
+CB-208,Tandoori Chaap,Tandoor Se,Starters Veg,VEG,249,,0,YES,Classic red tandoori spiced soya chaap grilled on skewers.
+CB-209,Malai Chaap,Tandoor Se,Starters Veg,VEG,259,,0,YES,Velvety cream and cheese marinated soya chaap grilled tender.
+CB-210,Achaari Chaap,Tandoor Se,Starters Veg,VEG,259,,0,YES,Pickling spice marinated soya chaap charred in tandoor.
+CB-211,Paneer Tikka,Tandoor Se,Starters Veg,VEG,269,179,0,YES,Classic charred paneer cubes marinated in yogurt and tandoori masala.
+CB-212,Afghani Chaap,Tandoor Se,Starters Veg,VEG,269,,0,YES,Mughlai style mild spiced rich cream marinated chaap.
+CB-213,Paneer Achaari Tikka,Tandoor Se,Starters Veg,VEG,279,189,0,YES,Paneer cubes marinated in tangy pickling spices and grilled.
+CB-214,Mushroom Tikka,Tandoor Se,Starters Veg,VEG,279,,0,YES,Whole fresh button mushrooms marinated and roasted over coals.
+CB-215,Paneer Malai Tikka,Tandoor Se,Starters Veg,VEG,289,189,0,YES,"Soft paneer cubes in velvety cashew, cream, and cheese marinade."
+CB-216,Hara Bhara Paneer Tikka,Tandoor Se,Starters Veg,VEG,299,189,0,YES,"Paneer marinated with fresh mint, spinach, and coriander paste."
+CB-217,Lasooni Paneer Tikka,Tandoor Se,Starters Veg,VEG,299,189,0,YES,Garlic-forward marinated cottage cheese roasted to smoky perfection.
+CB-218,Stuffed Mushroom Tikka,Tandoor Se,Starters Veg,VEG,309,,0,YES,"Juicy mushrooms stuffed with seasoned paneer and herbs, grilled on skewer."
+CB-219,Paneer Seekh Kebab,Tandoor Se,Starters Veg,VEG,329,,0,YES,Spiced minced paneer skewers roasted over charcoal.
+CB-220,Veg. Tandoori Platter,Tandoor Se,Starters Veg,VEG,449,,0,YES,"Grand assortment of paneer tikka, chaap, seekh kebab, and mushrooms."
+CB-221,Chicken Tikka,Tandoor Se,Starters Non-Veg,NON-VEG,349,219,0,YES,Boneless chicken pieces marinated in curd and red tandoori spices.
+CB-222,Chicken Achaari Tikka,Tandoor Se,Starters Non-Veg,NON-VEG,359,229,0,YES,Chicken cubes flavored with spicy and tangy pickling masalas.
+CB-223,Chicken Lasooni Tikka,Tandoor Se,Starters Non-Veg,NON-VEG,359,229,0,YES,Garlic marinated tender chicken cooked over glowing tandoor coals.
+CB-224,Chicken Kali Mirch Tikka,Tandoor Se,Starters Non-Veg,NON-VEG,359,229,0,YES,Succulent chicken seasoned with freshly crushed black peppercorns.
+CB-225,Chicken Zafrani Tikka,Tandoor Se,Starters Non-Veg,NON-VEG,359,259,0,YES,Royal saffron and cardamom infused chicken tikka.
+CB-226,Haryali Chicken Tikka,Tandoor Se,Starters Non-Veg,NON-VEG,359,229,0,YES,"Chicken marinated in fresh mint, coriander, and green chili paste."
+CB-227,Kalmi Chicken,Tandoor Se,Starters Non-Veg,NON-VEG,359,,0,YES,Mughlai style marinated chicken drumsticks roasted tender.
+CB-228,Chicken Malai Tikka,Tandoor Se,Starters Non-Veg,NON-VEG,369,239,0,YES,"Melt-in-mouth chicken chunks in rich cream, cashew, and cheese marinade."
+CB-229,Chicken Kastoori Tikka,Tandoor Se,Starters Non-Veg,NON-VEG,369,239,0,YES,Chicken tikka flavored with aromatic fenugreek leaves.
+CB-230,Tandoori Chicken,Tandoor Se,Starters Non-Veg,NON-VEG,499,299,0,YES,Full bone-in chicken marinated in yogurt and spices roasted in clay oven.
+CB-231,Afghani Chicken,Tandoor Se,Starters Non-Veg,NON-VEG,499,299,0,YES,"Creamy, mild, and nutty marinated whole chicken roasted crisp."
+CB-232,Haryali Chicken,Tandoor Se,Starters Non-Veg,NON-VEG,499,299,0,YES,Herb marinated whole chicken roasted in tandoor.
+CB-233,Tawa Fish Tandoori,Tandoor Se,Starters Non-Veg,NON-VEG,499,,0,YES,Marinated fish steaks pan-grilled with aromatic tandoori masala.
+CB-234,Jangli Chicken,Tandoor Se,Starters Non-Veg,NON-VEG,599,349,0,YES,Rustic spiced chicken cooked with whole spices and dry chillies.
+CB-235,Non-Veg. Tandoori Platter,Tandoor Se,Starters Non-Veg,NON-VEG,549,,0,YES,"Grand feast of Chicken Tikka, Malai Tikka, Tandoori Chicken, and Fish."
+CB-236,Hot & Sour Soup,Chinese,Soups,VEG,99,,0,YES,Spicy and tangy Chinese broth with shredded vegetables and mushrooms.
+CB-237,Veg. Manchow Soup,Chinese,Soups,VEG,99,,0,YES,Popular Indo-Chinese dark soup served with crispy fried noodles.
+CB-238,Lemon Coriander Soup,Chinese,Soups,VEG,109,,0,YES,Clear fragrant vegetable soup enriched with fresh lemon and coriander.
+CB-239,Veg. Talumein Soup,Chinese,Soups,VEG,109,,0,YES,Noodle broth soup loaded with diced vegetables and greens.
+CB-240,Sweet Corn Soup,Chinese,Soups,VEG,119,,0,YES,Comforting velvety sweet corn soup with minced veggies.
+CB-241,Roasted Tomato Soup,Chinese,Soups,VEG,119,,0,YES,Rich roasted tomato puree seasoned with herbs and croutons.
+CB-242,Cream of Mushroom Soup,Chinese,Soups,VEG,139,,0,YES,Creamy mushroom soup with garlic and black pepper.
+CB-243,Chicken Hot & Sour Soup,Chinese,Soups,NON-VEG,159,,0,YES,Spicy and tangy chicken broth with shredded chicken and eggs.
+CB-244,Chicken Sweet Corn Soup,Chinese,Soups,NON-VEG,159,,0,YES,Mild sweet corn soup enriched with tender shredded chicken.
+CB-245,Chicken Manchow Soup,Chinese,Soups,NON-VEG,159,,0,YES,Dark spicy chicken soup with crispy noodles on top.
+CB-246,Veg Hakka Noodles,Chinese,Noodles,VEG,139,,0,YES,"Wok-tossed noodles with shredded cabbage, carrots, and spring onions."
+CB-247,Veg Schezwan Noodles,Chinese,Noodles,VEG,149,,0,YES,Noodles tossed in fiery homemade Schezwan sauce with peppers.
+CB-248,Veg Chilli Garlic Noodles,Chinese,Noodles,VEG,149,,0,YES,Spicy noodles infused with garlic chips and fresh red chillies.
+CB-249,Veg. Mushroom Noodles,Chinese,Noodles,VEG,159,,0,YES,Stir fried noodles loaded with button mushrooms and veggies.
+CB-250,Veg. Cheese Noodles,Chinese,Noodles,VEG,159,,0,YES,Hakka noodles topped with melted cheese layer.
+CB-251,Egg Noodles,Chinese,Noodles,NON-VEG,159,,0,YES,Wok tossed noodles with scrambled egg ribbons and crunchy veggies.
+CB-252,Veg. Singapoori Noodles,Chinese,Noodles,VEG,169,,0,YES,Thin noodles tossed with mild curry powder and colorful vegetables.
+CB-253,Paneer Noodles,Chinese,Noodles,VEG,169,,0,YES,Noodles tossed with spiced paneer cubes and crunchy greens.
+CB-254,Chicken Noodles,Chinese,Noodles,NON-VEG,179,,0,YES,Wok tossed noodles with tender chicken shreds and vegetables.
+CB-255,Chicken Cheese Noodles,Chinese,Noodles,NON-VEG,189,,0,YES,Chicken noodles baked with a layer of melted mozzarella.
+CB-256,Chicken Singapoori Noodles,Chinese,Noodles,NON-VEG,199,,0,YES,Singapore-style curried noodles with shredded chicken and eggs.
+CB-257,Chicken Chilli Garlic Noodles,Chinese,Noodles,NON-VEG,199,,0,YES,Spicy chicken noodles loaded with burnt garlic and hot chilies.
+CB-258,Veg. Fried Rice,Chinese,Fried Rice,VEG,109,,0,YES,Fragrant basmati rice stir-fried in a hot wok with finely chopped vegetables.
+CB-259,Chilli Garlic Fried Rice,Chinese,Fried Rice,VEG,119,,0,YES,Wok-fried rice with garlic chips and spicy red chillies.
+CB-260,Mushroom Fried Rice,Chinese,Fried Rice,VEG,129,,0,YES,Fried rice with sauteed button mushrooms and spring onions.
+CB-261,Egg Fried Rice,Chinese,Fried Rice,NON-VEG,139,,0,YES,"Wok tossed rice with scrambled egg bits, scallions, and soy."
+CB-262,Chicken Fried Rice,Chinese,Fried Rice,NON-VEG,149,,0,YES,Stir-fried rice with tender chicken chunks and vegetables.
+CB-263,Chicken Chilli Garlic Fried Rice,Chinese,Fried Rice,NON-VEG,169,,0,YES,Fiery wok tossed chicken fried rice with burnt garlic essence.
+CB-264,Steamed Rice,Rice & Biryani,Rice,VEG,119,,0,YES,Long grain aromatic basmati rice steamed to perfection.
+CB-265,Jeera Rice,Rice & Biryani,Rice,VEG,129,,0,YES,Basmati rice tempered with roasted cumin seeds and desi ghee.
+CB-266,Veg. Pulao,Rice & Biryani,Rice,VEG,169,,0,YES,Fragrant basmati rice cooked with garden fresh vegetables and whole spices.
+CB-267,Hara Bhara Pulao,Rice & Biryani,Rice,VEG,169,,0,YES,Green herb infused basmati pulao with mint and spinach.
+CB-268,Chicken Biryani,Rice & Biryani,Biryani,NON-VEG,379,,0,YES,Dum cooked aromatic basmati rice layered with spiced tender chicken and herbs.
+CB-269,Chicken Malabar Biryani,Rice & Biryani,Biryani,NON-VEG,389,,0,YES,South coastal style chicken biryani with curry leaves and fennel.
+CB-270,Chicken Hyderabadi Biryani,Rice & Biryani,Biryani,NON-VEG,389,,0,YES,"Authentic spicy dum biryani with saffron, caramelized onions, and tender chicken."
+CB-271,Mutton Biryani,Rice & Biryani,Biryani,NON-VEG,519,,0,YES,Rich dum biryani cooked with succulent goat meat and royal spices.
+CB-272,Economical Thali (Veg),Thalis,Thalis,VEG,119,,0,YES,Mix Veg + Dal + 3 Butter Tawa Roti + Rice + Salad/Curd.
+CB-273,Special Thali (Veg),Thalis,Thalis,VEG,159,,0,YES,Mix Veg + Dal + Paneer + 3 Butter Tawa Roti / 2 Tandoori Roti + Raita + Salad.
+CB-274,Delux Thali (Veg),Thalis,Thalis,VEG,209,,0,YES,Mix Veg + Dal Makhni + Paneer + Raita + 3 Butter Tawa Roti / 2 Butter Tandoori Roti / 1 Butter Garlic Naan + Salad + Dessert.
+CB-275,Non-Veg Economical Thali,Thalis,Thalis,NON-VEG,169,,0,YES,Curry Chicken + 3 Butter Tawa Roti / Rice + Salad / Raita.
+CB-276,Non-Veg Special Thali,Thalis,Thalis,NON-VEG,199,,0,YES,Homestyle Chicken + Paneer + 3 Butter Tawa Roti / 2 Tandoori Roti + Raita + Salad.
+CB-277,Non-Veg Delux Thali,Thalis,Thalis,NON-VEG,249,,0,YES,Homestyle Chicken + Dal + Paneer + Raita + 3 Butter Tawa Roti / 2 Butter Tandoori Roti / 1 Butter Garlic Naan + Salad + Dessert.
+CB-278,Classic Chai,Beverages,Chai,VEG,30,,0,YES,Traditional Indian kadak milk tea brewed with quality tea leaves.
+CB-279,Ginger Chai,Beverages,Chai,VEG,35,,0,YES,Hot milk tea infused with freshly crushed spicy adrak.
+CB-280,Elaichi Chai,Beverages,Chai,VEG,35,,0,YES,Aromatic milk tea brewed with crushed green cardamom pods.
+CB-281,Rose Chai,Beverages,Chai,VEG,40,,0,YES,Fragrant floral tea infused with organic dried rose petals.
+CB-282,Kesar Chai,Beverages,Chai,VEG,45,,0,YES,Rich saffron infused premium tea brewed in whole milk.
+CB-283,Chocolate Chai,Beverages,Chai,VEG,45,,0,YES,Delightful fusion of cocoa and spiced Indian tea.
+CB-284,Cinnamon Chai,Beverages,Chai,VEG,45,,0,YES,Warm tea infused with sweet Ceylon cinnamon bark.
+CB-285,Espresso,Beverages,Hot Coffee,VEG,99,,0,YES,"Single shot of pure, intense dark roast espresso."
+CB-286,Cappuccino,Beverages,Hot Coffee,VEG,109,,0,YES,Rich espresso topped with equal parts steamed milk and dense milk foam.
+CB-287,Cafe Latte,Beverages,Hot Coffee,VEG,119,,0,YES,Smooth espresso blended with steamed milk and light microfoam.
+CB-288,Hazelnut Cappuccino,Beverages,Hot Coffee,VEG,119,,0,YES,Cappuccino infused with aromatic roasted hazelnut flavor.
+CB-289,Chocolate Cappuccino,Beverages,Hot Coffee,VEG,119,,0,YES,Cappuccino dusted with dark cocoa and chocolate syrup.
+CB-290,Americano,Beverages,Hot Coffee,VEG,129,,0,YES,Double espresso shots diluted with hot water for clean body.
+CB-291,Strong Coffee,Beverages,Hot Coffee,VEG,139,,0,YES,Extra dark roast high-caffeine artisanal coffee brew.
+CB-292,Classic Cold Coffee,Beverages,Cold Coffee,VEG,129,,0,YES,Thick chilled blended coffee with fresh milk and ice cream.
+CB-293,Cold Coffee with Ice Cream,Beverages,Cold Coffee,VEG,139,,0,YES,Chilled cold coffee topped with a creamy scoop of vanilla ice cream.
+CB-294,Choco Cold Coffee,Beverages,Cold Coffee,VEG,139,,0,YES,Blended cold coffee loaded with rich dark chocolate fudge.
+CB-295,Hazelnut Cold Coffee,Beverages,Cold Coffee,VEG,139,,0,YES,Cold coffee blended with roasted hazelnut syrup.
+CB-296,Caramel Iced Latte,Beverages,Cold Coffee,VEG,149,,0,YES,Espresso and chilled milk drizzled with buttery golden caramel.
+CB-297,Lemon Iced Tea,Beverages,Iced Teas,VEG,129,,0,YES,Chilled black tea shaken with fresh lemon juice and mint over ice.
+CB-298,Peach Iced Tea,Beverages,Iced Teas,VEG,129,,0,YES,"Sweet, fragrant peach flavored refreshing iced tea."
+CB-299,Blueberry Iced Tea,Beverages,Iced Teas,VEG,139,,0,YES,Wild blueberry infused chilled tea with crushed ice.
+CB-300,Watermelon Iced Tea,Beverages,Iced Teas,VEG,139,,0,YES,Juicy watermelon notes blended into crisp iced tea.
+CB-301,Black Currant Tea,Beverages,Iced Teas,VEG,139,,0,YES,Tangy and sweet black currant berry infused tea.
+CB-302,Mint Iced Tea,Beverages,Iced Teas,VEG,139,,0,YES,Cool garden fresh mint leaves shaken with chilled tea.
+CB-303,Pineapple Lemon Iced Tea,Beverages,Iced Teas,VEG,149,,0,YES,Tropical pineapple and citrus lemon iced tea cooler.
+CB-304,Fresh Lime Water (Desi Nimbu Paani),Beverages,Mocktails,VEG,69,,0,YES,Refreshing fresh squeezed lemon water with sweet or salted seasoning.
+CB-305,Fresh Lime Soda (Classic Nimbu Chatka),Beverages,Mocktails,VEG,89,,0,YES,"Fizzy club soda with fresh lime juice, mint, and black salt."
+CB-306,Apple Soda (Aperol Apple),Beverages,Mocktails,VEG,139,,0,YES,Crisp green apple flavored sparkling soda with crushed ice.
+CB-307,Sweet Sunrise (Passionate Peach),Beverages,Mocktails,VEG,139,,0,YES,Layered tropical orange and peach cooler with grenadine sunrise glow.
+CB-308,Miami Vice (Beachy Pineapple),Beverages,Mocktails,VEG,139,,0,YES,Tropical coconut and pineapple cooler with lime zest.
+CB-309,Yoshi (Minty Must Have),Beverages,Mocktails,VEG,139,,0,YES,"Fresh mint, lime wedges, and cucumber cooler with sparkling fizz."
+CB-310,Dark 'N Stormy (Bodacious Blueberry),Beverages,Mocktails,VEG,149,,0,YES,Blueberry puree shaken with ginger beer essence and fresh lime.
+CB-311,Winking Watermelon (Watermelon Fizzy),Beverages,Mocktails,VEG,149,,0,YES,Fresh watermelon pulp with mint leaves and sparkling soda.
+CB-312,Bubblegum Fizz (Bubblegum Frenzy),Beverages,Mocktails,VEG,149,,0,YES,Fun nostalgia bubblegum soda mocktail topped with cherry.
+CB-313,Mango Popper (Mango Popper),Beverages,Mocktails,VEG,149,,0,YES,Rich Alphonso mango cooler with popping boba spheres.
+CB-314,Strawberry Spritz (Strawberry Seltzer),Beverages,Mocktails,VEG,149,,0,YES,Muddled ripe strawberries with sparkling tonic and lemon.
+CB-315,Vanilla Shake,Beverages,Shakes,VEG,129,,0,YES,Classic creamy milkshake blended with Madagascar vanilla ice cream.
+CB-316,Mango Shake,Beverages,Shakes,VEG,129,,0,YES,Tropical mango pulp blended with whole milk and vanilla ice cream.
+CB-317,Chocolate Shake,Beverages,Shakes,VEG,129,,0,YES,Rich chocolate milkshake with dark chocolate syrup.
+CB-318,Strawberry Shake,Beverages,Shakes,VEG,129,,0,YES,Sweet strawberry shake with real berry puree.
+CB-319,Kit-Kat Shake,Beverages,Shakes,VEG,149,,0,YES,Thick milkshake blended with crunchy Kit-Kat chocolate wafers.
+CB-320,Oreo Shake,Beverages,Shakes,VEG,149,,0,YES,Loaded milkshake with crushed Oreo cookies and chocolate drizzle.
+CB-321,5-Star Shake,Beverages,Shakes,VEG,159,,0,YES,Caramel and chocolate 5-Star candy bar blended thick.
+CB-322,Hazelnut Banana Shake,Beverages,Shakes,VEG,159,,0,YES,Fresh ripe bananas blended with hazelnut spread and creamy milk.
+CB-323,Choco Banana Shake,Beverages,Shakes,VEG,159,,0,YES,Banana and chocolate fudge milkshake.
+CB-324,Wafer Shake,Beverages,Shakes,VEG,159,,0,YES,Creamy shake blended with crispy vanilla wafer cookies.
+CB-325,Peanut Butter Choco Shake,Beverages,Shakes,VEG,179,,0,YES,Creamy peanut butter blended with dark chocolate and ice cream.
+CB-326,Sweet Thandai,Beverages,Thandai & Lassi,VEG,59,,0,YES,"Traditional milk cooler with almonds, fennel, poppy seeds, and rose."
+CB-327,Mango Thandai,Beverages,Thandai & Lassi,VEG,69,,0,YES,Alphonso mango pulp infused chilled royal thandai.
+CB-328,Strawberry Thandai,Beverages,Thandai & Lassi,VEG,69,,0,YES,Berry infused refreshing thandai with dry fruits.
+CB-329,Kesar Thandai,Beverages,Thandai & Lassi,VEG,79,,0,YES,Royal saffron thandai with pistachios and cardamom.
+CB-330,Rose Lassi,Beverages,Thandai & Lassi,VEG,89,,0,YES,Thick Punjabi sweet lassi flavored with fragrant organic rose syrup.
+CB-331,Sweet Lassi,Beverages,Thandai & Lassi,VEG,89,,0,YES,Authentic thick sweetened yogurt lassi served in traditional style.
+CB-332,Salted Lassi,Beverages,Thandai & Lassi,VEG,89,,0,YES,Savory buttermilk lassi seasoned with roasted jeera and black salt.
+CB-333,Mango Lassi,Beverages,Thandai & Lassi,VEG,99,,0,YES,Thick creamy mango yogurt smoothie with cardamom touch.
+CB-334,Strawberry Lassi,Beverages,Thandai & Lassi,VEG,99,,0,YES,Fresh strawberry puree blended with sweet thick yogurt.
+CB-335,Spring Roll,Chinese,Chinese Starters Veg,VEG,139,,0,YES,Crispy fried rolls stuffed with seasoned shredded vegetables and noodles.
+CB-336,Crispy Corn,Chinese,Chinese Starters Veg,VEG,179,,0,YES,"Crispy fried sweet corn tossed with onions, peppers, and Chinese spices."
+CB-337,Chilli Chana,Chinese,Chinese Starters Veg,VEG,189,,0,YES,Crisp white chickpeas tossed in spicy Indo-Chinese chilli garlic sauce.
+CB-338,Veg. Manchurian (Dry),Chinese,Chinese Starters Veg,VEG,209,,0,YES,"Vegetable dumplings wok tossed with ginger, garlic, and scallions."
+CB-339,Veg. Manchurian (Gravy),Chinese,Chinese Starters Veg,VEG,229,,0,YES,Vegetable dumplings in savory dark soy and garlic gravy.
+CB-340,Gobi Manchurian (Dry),Chinese,Chinese Starters Veg,VEG,219,,0,YES,Crisp cauliflower florets tossed in tangy Manchurian sauce.
+CB-341,Gobi Manchurian (Gravy),Chinese,Chinese Starters Veg,VEG,239,,0,YES,Crisp cauliflower florets simmered in spicy Manchurian gravy.
+CB-342,Cheese Fingers,Chinese,Chinese Starters Veg,VEG,219,,0,YES,Golden crispy fried cottage cheese fingers with spicy dip.
+CB-343,Honey Chilli Potato,Chinese,Chinese Starters Veg,VEG,229,,0,YES,"Crisp potato fingers tossed in sweet honey, red chilli, and sesame seeds."
+CB-344,Honey Chilli Cauliflower,Chinese,Chinese Starters Veg,VEG,229,,0,YES,Crisp battered cauliflower tossed in spicy honey-sesame glaze.
+CB-345,Cheese Cigar Rolls,Chinese,Chinese Starters Veg,VEG,249,,0,YES,Crispy cigar shaped rolls stuffed with molten cheese and herbs.
+CB-346,Paneer 65 (Dry),Chinese,Chinese Starters Veg,VEG,259,,0,YES,Hyderabadi style spicy batter fried paneer with curry leaves and chillies.
+CB-347,Paneer 65 (Gravy),Chinese,Chinese Starters Veg,VEG,279,,0,YES,Spicy paneer 65 tossed in tangy yogurt and chilli gravy.
+CB-348,Chilli Paneer (Dry),Chinese,Chinese Starters Veg,VEG,259,,0,YES,"Crispy paneer cubes wok tossed with capsicum, onion, and soy sauce."
+CB-349,Chilli Paneer (Gravy),Chinese,Chinese Starters Veg,VEG,279,,0,YES,Paneer cubes in spicy dark soy and chilli garlic gravy.
+CB-350,Paneer Manchurian (Dry),Chinese,Chinese Starters Veg,VEG,269,,0,YES,Wok-tossed paneer chunks in tangy garlic Manchurian glaze.
+CB-351,Paneer Manchurian (Gravy),Chinese,Chinese Starters Veg,VEG,289,,0,YES,Paneer cubes simmered in hot and savory Manchurian sauce.
+CB-352,Chilli Chicken Pops,Chinese,Chinese Starters Non-Veg,NON-VEG,229,,0,YES,Crispy chicken popcorn tossed in spicy Indo-Chinese chilli glaze.
+CB-353,Salted Fish Pops,Chinese,Chinese Starters Non-Veg,NON-VEG,239,,0,YES,Golden batter fried fish bites dusted with seasoned salt.
+CB-354,Chilli Fish Pops,Chinese,Chinese Starters Non-Veg,NON-VEG,239,,0,YES,Crispy fish pops wok tossed with diced onions and capsicum in chilli sauce.
+CB-355,Chilli Lemon Chicken,Chinese,Chinese Starters Non-Veg,NON-VEG,409,249,0,YES,Tender chicken tossed with fiery green chillies and fresh lemon juice.
+CB-356,Chicken Manchurian,Chinese,Chinese Starters Non-Veg,NON-VEG,419,259,0,YES,"Chicken meatballs tossed in rich soy, garlic, and scallion sauce."
+CB-357,Chilli Chicken,Chinese,Chinese Starters Non-Veg,NON-VEG,419,299,0,YES,Classic boneless chicken pieces tossed with bell peppers and green chillies.
+CB-358,Schezwan Chicken,Chinese,Chinese Starters Non-Veg,NON-VEG,419,299,0,YES,Spicy chicken tossed in bold homemade Schezwan sauce with peppers.
+CB-359,Hot Garlic Chicken,Chinese,Chinese Starters Non-Veg,NON-VEG,449,299,0,YES,"Crisp chicken tossed with roasted garlic, red chillies, and soy."
+CB-360,Ginger Chicken,Chinese,Chinese Starters Non-Veg,NON-VEG,449,299,0,YES,Stir-fried chicken infused with fresh aromatic julienned ginger.
+CB-361,Chicken 65,Chinese,Chinese Starters Non-Veg,NON-VEG,419,299,0,YES,Crispy fried boneless chicken tempered with curry leaves and green chillies.
+CB-362,Wild Chicken Wings,Chinese,Chinese Starters Non-Veg,NON-VEG,249,,0,YES,Juicy chicken wings glazed in spicy BBQ and hot chilli sauce.
+CB-363,Chicken Lollipops,Chinese,Chinese Starters Non-Veg,NON-VEG,349,,0,YES,Frenched chicken winglets coated in spicy red batter and fried crisp.
+CB-364,Nashville Fried Chicken,Chinese,Chinese Starters Non-Veg,NON-VEG,429,,0,YES,Extra crunchy American style spicy cayenne pepper fried chicken.
+CB-365,Chicken Drumsticks,Chinese,Chinese Starters Non-Veg,NON-VEG,359,,0,YES,Tender chicken drumsticks tossed in hot garlic pepper sauce.
+CB-366,Honey Lemon Fish,Chinese,Chinese Starters Non-Veg,NON-VEG,449,,0,YES,"Pan-seared fish fillets glazed with natural honey, lemon, and ginger."

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Aura Cafe Automation Tool - Core Functions Specification</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+    }
+    
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      color: #22252a;
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+      font-size: 10.5pt;
+    }
+
+    .header-banner {
+      border-bottom: 2.5px solid #d9963f;
+      padding-bottom: 12px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .brand-title {
+      font-size: 22pt;
+      font-weight: 800;
+      color: #1a1c22;
+      letter-spacing: -0.02em;
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 11pt;
+      color: #b37424;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+    }
+
+    .doc-meta {
+      text-align: right;
+      font-size: 8.5pt;
+      color: #6c757d;
+      line-height: 1.4;
+    }
+
+    .executive-summary {
+      background: #fdfaf5;
+      border: 1px solid #fae8ce;
+      border-left: 4.5px solid #d9963f;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 22px;
+      font-size: 10pt;
+      color: #443c31;
+    }
+
+    .section-title {
+      font-size: 14pt;
+      font-weight: 700;
+      color: #17191d;
+      border-bottom: 1.5px solid #eaecef;
+      padding-bottom: 6px;
+      margin-top: 24px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2.5px 8px;
+      border-radius: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-manager { background: #e9f2fe; color: #1a62c6; border: 1px solid #bdd7fa; }
+    .badge-kitchen { background: #fef0e7; color: #bc4b12; border: 1px solid #fad2bc; }
+    .badge-customer { background: #eaf8ef; color: #1e7e43; border: 1px solid #b7ebd0; }
+    .badge-shared { background: #f3f0fc; color: #5d3bb4; border: 1px solid #d9cefa; }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .feature-card {
+      background: #ffffff;
+      border: 1px solid #e1e4e8;
+      border-radius: 6px;
+      padding: 11px 13px;
+    }
+
+    .feature-card h4 {
+      margin: 0 0 4px 0;
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #24292e;
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 9pt;
+      color: #586069;
+      line-height: 1.45;
+    }
+
+    .table-spec {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px 0;
+      font-size: 9pt;
+    }
+
+    .table-spec th {
+      background: #f6f8fa;
+      border: 1px solid #d1d5da;
+      padding: 7px 10px;
+      text-align: left;
+      font-weight: 700;
+      color: #24292e;
+    }
+
+    .table-spec td {
+      border: 1px solid #e1e4e8;
+      padding: 7px 10px;
+      color: #3f444e;
+    }
+
+    .page-break {
+      page-break-after: always;
+    }
+
+    .workflow-box {
+      background: #fbfbfd;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 12px;
+      margin: 14px 0;
+    }
+
+    .workflow-step {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      font-size: 9pt;
+    }
+
+    .workflow-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-num {
+      background: #d9963f;
+      color: #fff;
+      font-weight: 700;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      flex-shrink: 0;
+      font-size: 8pt;
+    }
+
+    .footer {
+      margin-top: 24px;
+      border-top: 1px solid #eaecef;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: #8c959f;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: SYSTEM OVERVIEW & CUSTOMER PAGE -->
+  <div class="header-banner">
+    <div>
+      <div class="brand-title">AURA CAFE AUTOMATION TOOL</div>
+      <div class="brand-sub">Comprehensive System &amp; Core Feature Specification</div>
+    </div>
+    <div class="doc-meta">
+      <strong>Architecture Spec</strong><br>
+      Strict 3-Station Isolation Model<br>
+      Real-Time Cloud &amp; Local Ready
+    </div>
+  </div>
+
+  <div class="executive-summary">
+    <strong>System Architecture Principle:</strong> The Aura Cafe Automation platform is built upon three completely isolated stations (Customer, Kitchen, Manager) that operate concurrently without allowing any station to access or alter another station's interface. Live state synchronization, dynamic menu pricing, customer dietary care, and automated audio-visual alerts are managed via a centralized backend datastore.
+  </div>
+
+  <!-- SECTION 1: CUSTOMER PAGE -->
+  <div class="section-title">
+    <span>1. Customer Self-Service Station (`/customer`)</span>
+    <span class="badge badge-customer">Customer Facing</span>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <h4>Seamless QR Code Table Handshake</h4>
+      <p>Scanned via any smartphone camera. URL parameter <code>?table=&lt;N&gt;</code> automatically locks in the customer's specific table number. If accessed directly without a parameter, customers can manually input their assigned table during checkout.</p>
+    </div>
+    <div class="feature-card">
+      <h4>Non-Compulsory Dietary / Allergy Notes</h4>
+      <p>Every single menu item features an optional specialized note field. Customers with medical conditions, food allergies (nuts, gluten, dairy), or spice/sweetness preferences can attach specific cooking instructions directly to each dish.</p>
+    </div>
+    <div class="feature-card">
+      <h4>Smart Floating Cart &amp; Order Popup</h4>
+      <p>A floating order bar keeps track of selected items and real-time discounted totals. Clicking checkout launches a focused modal requiring <strong>Customer Name</strong>, <strong>Contact Number</strong>, and <strong>Payment Mode</strong> (UPI, Card, or Cash).</p>
+    </div>
+    <div class="feature-card">
+      <h4>Live 4-Stage Visual Order Tracker</h4>
+      <p>Following order submission, an integrated tracker provides immediate visual status feedback across 4 operational states: <em>1. Ordered &rarr; 2. Preparing &rarr; 3. Ready &rarr; 4. Served</em>, updating automatically as the kitchen and staff progress.</p>
+    </div>
+  </div>
+
+  <div class="workflow-box">
+    <strong style="font-size:9.5pt; color:#17191d; display:block; margin-bottom:8px;">Customer Ordering Workflow:</strong>
+    <div class="workflow-step">
+      <div class="step-num">1</div>
+      <div><strong>Scan Table QR:</strong> Guest sits at Table #4 and scans the printed acrylic standee. Phone opens <code>/customer?table=4</code>.</div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">2</div>
+      <div><strong>Customize &amp; Add:</strong> Guest selects "Velvet Oat Cortado" and adds note: <em>"Extra hot, oat milk only"</em>.</div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">3</div>
+      <div><strong>Modal Checkout:</strong> Fills Name, Mobile Number, selects payment mode (UPI / Cash / Card), and submits.</div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-num">4</div>
+      <div><strong>Live Tracking:</strong> Real-time tracker displays preparation progress until the dish arrives at Table #4.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: KITCHEN DISPLAY SYSTEM -->
+  <div class="section-title" style="margin-top:20px;">
+    <span>2. Kitchen Order Display &amp; AI Voice (`/kitchen`)</span>
+    <span class="badge badge-kitchen">Kitchen &amp; Chef Station</span>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <h4>Audible AI Voice Dispatch System</h4>
+      <p>Equipped with an intelligent browser speech engine. When a new order arrives, a melodic chime sounds followed by an automated verbal alert: <strong>"ORDER FROM TABLE NO. &lt;X&gt;"</strong>, keeping chefs alert without requiring constant screen checking.</p>
+    </div>
+    <div class="feature-card">
+      <h4>High-Visibility Dietary Allergy Badges</h4>
+      <p>Dietary requests and allergy notes entered by customers are rendered in prominent crimson warning badges, ensuring kitchen staff never overlook customer health specifications.</p>
+    </div>
+    <div class="feature-card">
+      <h4>Real-Time Ticket Lifecycle Controls</h4>
+      <p>Tickets display time elapsed and one-click status transitions: <strong>Start Preparing</strong> &rarr; <strong>Mark Ready</strong> &rarr; <strong>Served / Received</strong>. Advancing a status updates the customer's phone and manager's screen simultaneously.</p>
+    </div>
+    <div class="feature-card">
+      <h4>Speech Queue &amp; Replay History</h4>
+      <p>Includes an Audio Context unlock controller, live queue processor, manual <em>"Test Voice"</em> audio tool, and a timestamped announcement log with one-tap <em>"Replay"</em> buttons for noisy kitchen environments.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>Aura Roastery &amp; Cafe &bull; Technical Specification Document</span>
+    <span>Page 1 of 2</span>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- PAGE 2: MANAGER CONTROL, VISUAL EFFECTS & MATRIX -->
+  <div class="header-banner">
+    <div>
+      <div class="brand-title">AURA CAFE AUTOMATION TOOL</div>
+      <div class="brand-sub">Manager Station, UI Architecture &amp; Matrix</div>
+    </div>
+    <div class="doc-meta">
+      <strong>Operational Manual</strong><br>
+      Administrative Station<br>
+      High-Impact Visual Engine
+    </div>
+  </div>
+
+  <!-- SECTION 3: MANAGER CONTROL DASHBOARD -->
+  <div class="section-title">
+    <span>3. Manager Command Center (`/manager`)</span>
+    <span class="badge badge-manager">Management &amp; Admin</span>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <h4>Zero-Reprint Dynamic Menu Management</h4>
+      <p>Complete control to add, edit, or delete items on the fly. Update dish names, pricing, category assignments, and descriptions. Changes reflect instantly on customer devices without reprinting menus or redeploying code.</p>
+    </div>
+    <div class="feature-card">
+      <h4>Promotional Offers &amp; Automated Discounts</h4>
+      <p>Configure percentage-based discounts (e.g. 15% Morning Brew) and custom badges. The platform automatically calculates strike-through original prices and net payable amounts across customer carts and checkout totals.</p>
+    </div>
+    <div class="feature-card">
+      <h4>Table Delivery &amp; Receipt Monitoring Board</h4>
+      <p>Color-coded bird's-eye view of all cafe tables. Specifically shows <strong>which table ordered</strong>, items requested, customer contact, and <strong>which table has received their order</strong>, backed by a quick <em>"Mark Received"</em> action button.</p>
+    </div>
+    <div class="feature-card">
+      <h4>Automatic Table QR Code Generator</h4>
+      <p>Instantly renders verified high-density QR codes for every active table (Tables 1&ndash;10+). Features one-click <strong>Download QR PNG</strong> for clear table standee printing, plus an <em>"Add Table"</em> tool to scale capacity anytime.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 4: VISUAL EFFECTS & SENSORY DESIGN -->
+  <div class="section-title">
+    <span>4. UI/UX, Motion Engine &amp; Aesthetic Architecture</span>
+    <span class="badge badge-shared">Visual Engine</span>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <h4>Scroll-Reactive Photo Stage</h4>
+      <p>As the user scrolls down any page, the background seamlessly cross-fades between high-resolution specialty cafe photography (Espresso, Pastries, Roastery, Kitchen) with gentle parallax depth scaling.</p>
+    </div>
+    <div class="feature-card">
+      <h4>Low-Concentration Floating Panels</h4>
+      <p>Engineered with subtle low-opacity gradients (<code>rgba(16, 17, 22, 0.44)</code>) and minimal backdrop blur (<code>4px</code>), ensuring the changing background photography remains clearly visible through cards and modals.</p>
+    </div>
+    <div class="feature-card">
+      <h4>Fluid Cursor Motion &amp; Glow</h4>
+      <p>On fine pointer devices (desktops/laptops), a three-tier custom cursor (center dot, expanding magnetic ring, and soft ambient light glow) follows mouse movement with fluid physics.</p>
+    </div>
+    <div class="feature-card">
+      <h4>Universal Responsive Engine</h4>
+      <p>Adaptive layout specifically tailored for mobile phones, counter tablets, and wide monitors. Ensures pinch-to-zoom accessibility, vertical cart stacking, and large touch targets for seamless mobile operation.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 5: STATION ISOLATION & FEATURE MATRIX -->
+  <div class="section-title">
+    <span>5. Station Isolation &amp; Functional Permission Matrix</span>
+  </div>
+
+  <table class="table-spec">
+    <thead>
+      <tr>
+        <th style="width: 32%;">Capability / Feature</th>
+        <th style="width: 22%;">Customer Station (`/customer`)</th>
+        <th style="width: 22%;">Kitchen Station (`/kitchen`)</th>
+        <th style="width: 24%;">Manager Station (`/manager`)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Access Isolation</strong></td>
+        <td>Direct URL / QR Only (No Nav Links)</td>
+        <td>Station Locked (No Nav Links)</td>
+        <td>Admin Station (No Nav Links)</td>
+      </tr>
+      <tr>
+        <td><strong>Menu Management</strong></td>
+        <td>Read-Only Active Menu</td>
+        <td>Hidden</td>
+        <td>Full CRUD (Add/Edit/Delete/Offers)</td>
+      </tr>
+      <tr>
+        <td><strong>Dietary &amp; Allergy Notes</strong></td>
+        <td>Attach to Any Item (Optional)</td>
+        <td>Prominent Red Warning Badges</td>
+        <td>Itemized on Order Receipt</td>
+      </tr>
+      <tr>
+        <td><strong>AI Voice Announcement</strong></td>
+        <td>Not Present</td>
+        <td>Full Automated Audio Dispatch</td>
+        <td>Visual Alert Toasts</td>
+      </tr>
+      <tr>
+        <td><strong>Order Lifecycle Control</strong></td>
+        <td>Live 4-Step Order Tracker</td>
+        <td>Start Prep &rarr; Mark Ready &rarr; Served</td>
+        <td>Mark Received &amp; Revenue Metrics</td>
+      </tr>
+      <tr>
+        <td><strong>Table QR Code Engine</strong></td>
+        <td>Scans &amp; Pre-fills Table #</td>
+        <td>Displays Originating Table</td>
+        <td>Generates &amp; Downloads QR PNGs</td>
+      </tr>
+      <tr>
+        <td><strong>Visual Atmosphere</strong></td>
+        <td>Scroll Background + Floating Glass</td>
+        <td>Scroll Background + Floating Glass</td>
+        <td>Scroll Background + Floating Glass</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="footer">
+    <span>Aura Roastery &amp; Cafe &bull; Technical Specification Document</span>
+    <span>Page 2 of 2</span>
+  </div>
+
+</body>
+</html>
